@@ -7,7 +7,7 @@ import {
 import { LearnArticlePage } from "@/components/LearnArticlePage";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { JsonLdScripts } from "@/components/JsonLdScripts";
-import { articleJsonLd, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, buildMetadata, faqJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getTutorialSections().map((s) => ({ slug: s.id }));
@@ -69,9 +69,14 @@ export default async function LearnArticleRoute({
     { name: section.title, path },
   ]);
 
+  // Only articles that actually render an FAQ section get FAQPage markup - the
+  // pairs are parsed from the same markdown the page displays, so schema and
+  // visible content cannot drift apart.
+  const faqLd = section.faqs.length > 0 ? faqJsonLd(section.faqs) : null;
+
   return (
     <SiteLayout activeNav="learn" learnDesign>
-      <JsonLdScripts data={[jsonLd, breadcrumbLd]} />
+      <JsonLdScripts data={faqLd ? [jsonLd, breadcrumbLd, faqLd] : [jsonLd, breadcrumbLd]} />
 
       <div className="learn-article-shell">
         <LearnArticlePage

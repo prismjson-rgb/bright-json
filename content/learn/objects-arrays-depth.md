@@ -115,4 +115,4 @@ const firstDept = data.company.departments[0].name; // "Engineering"
 
 ## Try it in JSON Prism
 
-Complex nested JSON is much easier to explore visually. Open it in the [JSON Tree View](/tools/json-tree-view/) to collapse and expand branches, or use the [JSON Visual Editor](/tools/json-visual-editor/) to modify nested values without touching raw text.
+Complex nested JSON is much easier to explore visually. Open it in the [JSON Tree View](/tools/json-tree-view/) to collapse and expand branches, or use the [JSON Visual Editor](/tools/json-visual-editor/) to modify nested values without touching raw text. When the nesting is wide rather than deep - records that reference each other - the [JSON Flow View](/tools/json-flow-view/) lays it out as a graph instead; [tree vs graph view](/learn/tree-vs-graph-view/) explains which one suits which shape.

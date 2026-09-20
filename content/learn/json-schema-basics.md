@@ -105,4 +105,4 @@ if (!valid) {
 
 ## Try it in JSON Prism
 
-The [JSON Best Practices Checker](/tools/json-best-practices-checker/) analyzes your JSON for structural problems without requiring you to write a schema. For a visual breakdown of your JSON's structure - types, depths, key frequency - use the [JSON Structure Analyzer](/tools/json-structure-analyzer/).
+Paste a document and a schema side by side in the [JSON Schema Validator](/tools/json-schema-validator/) to see exactly which keyword failed and where. The [JSON Best Practices Checker](/tools/json-best-practices-checker/) analyzes your JSON for structural problems without requiring you to write a schema at all. For a visual breakdown of your JSON's structure - types, depths, key frequency - use the [JSON Structure Analyzer](/tools/json-structure-analyzer/).

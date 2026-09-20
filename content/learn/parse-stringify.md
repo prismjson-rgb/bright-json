@@ -10,7 +10,7 @@ relatedLearn: [parse-json-javascript, parse-json-python, pretty-vs-minified]
 publishedAt: "2025-12-08"
 ---
 
-`JSON.parse()` converts a JSON string into a JavaScript object. `JSON.stringify()` does the opposite - it converts a JavaScript object into a JSON string. These two functions are the core of JSON handling in the browser and Node.js. Every other language has equivalents with the same semantics.
+`JSON.parse()` converts a JSON string into a JavaScript object. `JSON.stringify()` does the opposite - it converts a JavaScript object into a JSON string. These two functions are the core of [parsing JSON in JavaScript](/learn/parse-json-javascript/), in the browser and in Node.js. Every other language has equivalents with the same semantics - see [Python](/learn/parse-json-python/) and [Go](/learn/json-in-go/).
 
 ## JSON.parse() - string to object
 

@@ -144,3 +144,5 @@ A flat object with a timestamp, event type, and payload. Used in event-driven sy
 ## Try it in JSON Prism
 
 Paste any of these patterns into the [JSON Formatter](/tools/json-formatter/) to explore the structure. Need realistic sample data? The [JSON Mock Generator](/tools/json-mock-generator/) creates JSON that matches any of these patterns so you can test your code without calling a real API.
+
+Two operations come up constantly once you combine these patterns: [merging objects](/learn/merge-json-objects/) when config layers stack, and [flattening nested JSON](/learn/flatten-nested-json/) when a consumer needs it flat.

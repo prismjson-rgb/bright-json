@@ -75,3 +75,5 @@ No. JSON is a text format; a JavaScript object is a value in memory. After parsi
 ## Try it in JSON Prism
 
 Paste any JSON into the [JSON Formatter](/tools/json-formatter/) to instantly pretty-print and explore it. Run it through the [JSON Validator](/tools/json-validator/) to confirm it is syntactically correct before using it in your code.
+
+This page is lesson one. If you want the whole path rather than a single answer, [Learn JSON](/tools/learn-json/) sequences every lesson from syntax basics through schema, performance, and security.

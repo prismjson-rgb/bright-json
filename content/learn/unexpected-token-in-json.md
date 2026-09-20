@@ -21,6 +21,8 @@ The position number is a zero-based index into the string you handed to `JSON.pa
 
 So the parser is right: that text isn't JSON. The bug is upstream, in whatever produced the response.
 
+If the first character *looks* like a valid `{` but the parser still complains at position 0, suspect an invisible byte order mark ahead of it - see [the BOM error](/learn/json-bom-error/).
+
 ## Why you got HTML instead of JSON
 
 The usual culprits, in rough order of frequency:

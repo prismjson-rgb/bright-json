@@ -10,7 +10,7 @@ relatedLearn: [what-is-json, syntax-rules, json-null-vs-missing]
 publishedAt: "2025-12-02"
 ---
 
-JSON has exactly six data types. Understanding these is the foundation of working with JSON. Every value in every JSON document is one of: string, number, boolean, null, object, or array. There are no dates, no functions, no undefined - if you need those, you represent them as strings or omit them entirely.
+JSON has exactly six data types. Understanding these is the foundation of working with JSON. Every value in every JSON document is one of: string, number, boolean, null, object, or array. There are no dates, no functions, no undefined - if you need those, you represent them as strings or omit them entirely. (New to the format itself? Start with [what JSON is](/learn/what-is-json/).)
 
 ## String
 

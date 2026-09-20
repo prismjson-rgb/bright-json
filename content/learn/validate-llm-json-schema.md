@@ -11,7 +11,7 @@ publishedAt: "2026-06-25"
 updatedAt: "2026-06-25"
 ---
 
-**Quick answer:** Parsing LLM output only proves it's *valid JSON* - not that it has the **fields and types your app expects**. Validate the parsed object against a **JSON Schema** (or a Zod/Pydantic model) so missing keys, wrong types, and stray fields are caught at the boundary instead of crashing code three layers deep. Check a sample document and schema together in the [JSON Validator](/tools/json-validator/).
+**Quick answer:** Parsing LLM output only proves it's *valid JSON* - not that it has the **fields and types your app expects**. Validate the parsed object against a **JSON Schema** (or a Zod/Pydantic model) so missing keys, wrong types, and stray fields are caught at the boundary instead of crashing code three layers deep. Check a sample document and schema together in the [JSON Schema Validator](/tools/json-schema-validator/).
 
 ## Why "it parsed" isn't enough
 

@@ -107,4 +107,4 @@ CSV cannot represent nested structures at all. A product with multiple categorie
 
 ## Try it in JSON Prism
 
-Need to convert between these formats? The [JSON Converter](/tools/json-converter/) handles JSON-to-CSV, JSON-to-XML, and the reverse - no manual reformatting required. For a look at other alternatives beyond these three, see [JSON Alternatives](/learn/json-alternatives/).
+Need to convert between these formats? [JSON to CSV](/tools/json-to-csv/) and [JSON to XML](/tools/json-to-xml/) each handle one direction directly, and the general [JSON Converter](/tools/json-converter/) covers the reverse - no manual reformatting required. For a look at other alternatives beyond these three, see [JSON Alternatives](/learn/json-alternatives/) and the closer comparison in [JSON vs TOML](/learn/json-vs-toml/).

@@ -93,4 +93,4 @@ See [JSON Syntax Rules](/learn/syntax-rules/) for the full list of rules.
 
 ## Try it in JSON Prism
 
-Paste your JSON object into the [JSON Formatter](/tools/json-formatter/) to check indentation and structure at a glance. Once you have built something more complex, explore [The Six JSON Data Types](/learn/six-data-types/) to understand exactly what values you can use.
+Paste your JSON object into the [JSON Formatter](/tools/json-formatter/) to check indentation and structure at a glance. Once you have built something more complex, explore [The Six JSON Data Types](/learn/six-data-types/) to understand exactly what values you can use, or work through the full [Learn JSON](/tools/learn-json/) curriculum in order.

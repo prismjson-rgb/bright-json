@@ -77,7 +77,7 @@ darkMode = true
 notifications = false
 ```
 
-**Use when:** Application configuration files, especially in Rust (Cargo.toml) and Python (pyproject.toml) ecosystems.
+**Use when:** Application configuration files, especially in Rust (Cargo.toml) and Python (pyproject.toml) ecosystems. For a field-by-field comparison of the two, see [JSON vs TOML](/learn/json-vs-toml/).
 
 ## MessagePack - binary JSON
 

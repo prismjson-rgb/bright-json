@@ -33,6 +33,6 @@ for (const path of ["/auth.md", "/api.md"]) {
   assert.match(await response.text(), /^# /);
 }
 assert.equal((await (await get("/openapi.json")).json()).openapi, "3.1.0");
-assert.match(await (await get("/robots.txt")).text(), /Content-Signal: ai-train=no, search=yes, ai-input=no/);
+assert.match(await (await get("/robots.txt")).text(), /Content-Signal: ai-train=no, search=yes, ai-input=yes/);
 assert.equal((await get("/nonexistent-agent-discovery-check/", { headers: { Accept: "text/markdown" } })).status, 404);
 console.log(`Agent discovery HTTP checks passed for ${base}`);

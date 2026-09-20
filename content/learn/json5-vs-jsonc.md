@@ -11,7 +11,7 @@ publishedAt: "2026-06-25"
 updatedAt: "2026-06-25"
 ---
 
-**Quick answer:** Plain JSON has no comments and no trailing commas. **JSONC** is "JSON with Comments" - it adds `//` and `/* */` comments (and tolerates trailing commas), popularized by VS Code. **JSON5** is a larger superset that also allows unquoted keys, single quotes, and more relaxed numbers. Use **JSONC** for config in tools that already accept it; use **JSON5** when you want fully human-friendly config and control the parser. Strip either back to strict JSON with the [JSON Trimmer](/tools/json-trimmer/).
+**Quick answer:** Plain JSON has no comments and no trailing commas. **JSONC** is "JSON with Comments" - it adds `//` and `/* */` comments (and tolerates trailing commas), popularized by VS Code. **JSON5** is a larger superset that also allows unquoted keys, single quotes, and more relaxed numbers. Use **JSONC** for config in tools that already accept it; use **JSON5** when you want fully human-friendly config and control the parser. Strip either back to strict JSON with the [JSON Trimmer](/tools/json-trimmer/). When the payload must stay strict JSON and the annotations cannot live in the file at all, keep them alongside it in [JSON Notes](/tools/json-notes/).
 
 ## Why plain JSON has neither
 

@@ -11,7 +11,7 @@ publishedAt: "2026-06-16"
 updatedAt: "2026-06-16"
 ---
 
-**Quick answer:** CSV is a flat table of rows and columns, so JSON converts cleanly only when it's an **array of objects with consistent keys** - each object becomes a row and each key becomes a column. Paste that JSON into the [JSON Converter](/tools/json-converter/) and switch the output to CSV. Deeply nested objects must be flattened first, because CSV has no concept of nesting.
+**Quick answer:** CSV is a flat table of rows and columns, so JSON converts cleanly only when it's an **array of objects with consistent keys** - each object becomes a row and each key becomes a column. Paste that JSON into the [JSON Converter](/tools/json-converter/) and switch the output to CSV. Deeply nested objects must be [flattened first](/learn/flatten-nested-json/), because CSV has no concept of nesting.
 
 ## What converts cleanly
 

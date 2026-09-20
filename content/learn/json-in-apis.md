@@ -58,7 +58,7 @@ Most production APIs wrap their JSON in an envelope object:
 }
 ```
 
-The envelope pattern lets you add metadata (pagination, version, request ID) without changing the shape of `data`.
+The envelope pattern lets you add metadata (pagination, version, request ID) without changing the shape of `data`. Publishing that shape as a [JSON Schema](/learn/json-schema-basics/) lets consumers check responses automatically - paste a sample and the schema into the [JSON Schema Validator](/tools/json-schema-validator/) to confirm they agree.
 
 ## Error responses
 
@@ -142,3 +142,5 @@ GraphQL also uses JSON - both the query response and the error format are JSON. 
 ## Try it in JSON Prism
 
 Paste an API response into the [JSON Formatter](/tools/json-formatter/) to explore its structure. Need to share a sample API payload with a colleague? Use [JSON Share Links](/tools/json-share-links/) to generate a permanent URL with the JSON pre-loaded in the viewer.
+
+Inbound traffic deserves the same care as outbound: see [validating webhook payloads](/learn/validate-webhook-payloads/) for handling JSON that arrives from someone else's API.

@@ -1,5 +1,12 @@
+# Content signals policy (https://contentsignals.org/)
+#   ai-train=no   do not train models on this content
+#   search=yes    index it for search
+#   ai-input=yes  grounding/RAG for AI answers is allowed - deliberate, not a default.
+#                 AI Overviews and AI Mode citations are a primary growth channel for
+#                 this site; opting out of ai-input would suppress it. Revisit only
+#                 with data, not by copying a boilerplate robots.txt.
 User-agent: *
-Content-Signal: ai-train=no, search=yes, ai-input=no
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
 Disallow: /app/
 

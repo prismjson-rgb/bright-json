@@ -10,7 +10,7 @@ relatedLearn: [fixing-trailing-commas, fix-single-quotes-json, fix-unquoted-keys
 publishedAt: "2025-12-05"
 ---
 
-Most JSON errors come from developers who know JavaScript well but mix up its object literal syntax with JSON's stricter rules. The fixes are always simple - once you know what to look for.
+Most JSON errors come from developers who know JavaScript well but mix up its object literal syntax with JSON's stricter rules. The fixes are always simple - once you know what to look for. Each mistake below breaks one of the [JSON syntax rules](/learn/syntax-rules/); the exception is the invisible [byte order mark](/learn/json-bom-error/), which breaks parsing without breaking any visible rule at all.
 
 ## Mistake 1: Trailing comma
 

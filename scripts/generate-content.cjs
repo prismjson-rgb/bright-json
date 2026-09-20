@@ -29,6 +29,54 @@ const LEVELS = [
 
 const RESERVED_SLUGS = ["learn", "bundle", "api", "_next", "tools", "app"];
 
+/** Markdown inline syntax to plain text, for schema fields that must not carry markup. */
+function toPlainText(markdown) {
+  return markdown
+    // Code spans of any backtick-run length, then any unbalanced leftovers
+    // (prose about fences writes ```json with no closing run).
+    .replace(/(`+)\s*([\s\S]*?)\s*\1/g, "$2")
+    .replace(/`/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Extracts the "Frequently asked questions" section into structured pairs so the
+ * article can emit FAQPage JSON-LD. Questions are bold lines, answers are the
+ * paragraph beneath. The section ends at the next H2 - it is not always last.
+ * Schema must mirror visible content, so this reads the prose rather than
+ * duplicating it in frontmatter.
+ */
+function parseFaqs(markdown) {
+  const heading = markdown.match(/^## Frequently asked questions\s*$/im);
+  if (!heading) return [];
+
+  const body = markdown.slice(heading.index + heading[0].length);
+  const end = body.search(/^## /m);
+  const lines = (end === -1 ? body : body.slice(0, end)).split("\n");
+
+  const faqs = [];
+  let current = null;
+  for (const line of lines) {
+    const question = line.match(/^\*\*(.+?)\*\*\s*$/);
+    if (question) {
+      if (current) faqs.push(current);
+      current = { question: toPlainText(question[1]), answer: "" };
+      continue;
+    }
+    if (!current || !line.trim()) continue;
+    current.answer += (current.answer ? " " : "") + line.trim();
+  }
+  if (current) faqs.push(current);
+
+  return faqs
+    .map((faq) => ({ question: faq.question, answer: toPlainText(faq.answer) }))
+    .filter((faq) => faq.question && faq.answer);
+}
+
 function generateLearn() {
   if (!fs.existsSync(LEARN_DIR)) {
     fs.writeFileSync(
@@ -77,6 +125,7 @@ export const LEARN_SECTIONS: Array<{
       updatedAt: data.updatedAt ?? null,
       relatedTools: Array.isArray(data.relatedTools) ? data.relatedTools.filter((t) => t != null) : [],
       relatedLearn: Array.isArray(data.relatedLearn) ? data.relatedLearn.filter((t) => t != null) : [],
+      faqs: parseFaqs(rawContent),
       _order: typeof data.order === "number" ? data.order : 999,
     });
   }
@@ -116,6 +165,7 @@ export interface LearnSection {
   updatedAt?: string | null;
   relatedTools: string[];
   relatedLearn: string[];
+  faqs: Array<{ question: string; answer: string }>;
 }
 
 export const LEARN_SECTIONS: LearnSection[] = ${JSON.stringify(out, null, 2)};

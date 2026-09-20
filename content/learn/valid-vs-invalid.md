@@ -9,7 +9,7 @@ relatedLearn: [common-mistakes, syntax-rules, unexpected-token-in-json]
 publishedAt: "2025-12-03"
 ---
 
-Valid JSON follows a strict specification (RFC 8259). Even one character out of place causes the entire document to fail parsing. Understanding the difference between valid and invalid JSON - and why - saves hours of debugging.
+Valid JSON follows a strict specification (RFC 8259). Even one character out of place causes the entire document to fail parsing. Understanding the difference between valid and invalid JSON - and why - saves hours of debugging. If the format itself is new to you, read [what JSON is](/learn/what-is-json/) first, then come back.
 
 ## What makes JSON valid?
 

@@ -14,7 +14,7 @@ export default {
         headers: {
           "Content-Type": "text/markdown; charset=utf-8",
           "Cache-Control": "public, max-age=0, must-revalidate",
-          "Content-Signal": "ai-train=no, search=yes, ai-input=no",
+          "Content-Signal": "ai-train=no, search=yes, ai-input=yes",
           "X-Content-Type-Options": "nosniff",
           "Referrer-Policy": "no-referrer",
           "X-Frame-Options": "DENY",
