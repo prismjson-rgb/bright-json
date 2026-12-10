@@ -8,9 +8,10 @@ keyTerms: [string, number, boolean, null, object, array]
 relatedTools: [json-validator, json-tree-view]
 relatedLearn: [what-is-json, syntax-rules, json-null-vs-missing]
 publishedAt: "2025-12-02"
+updatedAt: "2026-10-27"
 ---
 
-JSON has exactly six data types. Understanding these is the foundation of working with JSON. Every value in every JSON document is one of: string, number, boolean, null, object, or array. There are no dates, no functions, no undefined - if you need those, you represent them as strings or omit them entirely. (New to the format itself? Start with [what JSON is](/learn/what-is-json/).)
+**Quick answer:** JSON has exactly **six data types**: `string`, `number`, `boolean`, `null`, `object`, and `array`. There are no dates, no functions and no `undefined` - if you need those, you encode them as strings or omit them entirely. Every value in every JSON document is one of those six. Inspect which type each value actually holds with the [JSON Tree View](/tools/json-tree-view/). (New to the format itself? Start with [what JSON is](/learn/what-is-json/).)
 
 ## String
 
@@ -142,3 +143,7 @@ Yes. Boolean is one of JSON's six data types, with exactly two valid values: `tr
 ## Try it in JSON Prism
 
 Paste any JSON into the [JSON Validator](/tools/json-validator/) to confirm every value uses a valid type. The validator reports exactly which line contains an unsupported value so you can fix it immediately.
+
+## Continue learning
+
+Explore related topics: [Dates in JSON: The Right Way](/learn/json-dates/).

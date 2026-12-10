@@ -2,6 +2,8 @@
 title: "JSON5 vs JSONC: Comments in JSON"
 metaTitle: "JSON5 vs JSONC: Which to Use for Config"
 metaDescription: "Plain JSON forbids comments and trailing commas. JSONC and JSON5 relax the rules differently. Learn what each allows and which to pick for config files."
+searchTitle: "JSON vs JSONC vs JSON5: Differences and When to Use"
+searchDescription: "JSON vs JSONC vs JSON5: see what each allows (comments, trailing commas, unquoted keys) with side-by-side examples and when to use each one."
 level: intermediate
 order: 39
 keyTerms: [json5, jsonc, json comments, trailing commas, config files]
@@ -83,3 +85,7 @@ Use JSONC if your tool already supports it (e.g. VS Code, `tsconfig.json`) - it'
 
 **How do I convert JSON5 or JSONC to plain JSON?**
 Remove the comments and trailing commas and quote any bare keys - or paste it into the [JSON Trimmer](/tools/json-trimmer/), which outputs strict JSON in one step.
+
+## Continue learning
+
+Explore related topics: [JSON vs TOML for Configuration](/learn/json-vs-toml/).

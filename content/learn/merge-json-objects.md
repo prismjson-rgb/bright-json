@@ -85,3 +85,7 @@ The spread operator (`{...a, ...b}`) is a shallow merge - a nested object in `b`
 
 **How are arrays merged?**
 There's no standard rule. Tools typically replace the array, but some concatenate, and "merge by id" is often what you want. Choose the behavior deliberately for your data.
+
+## Continue learning
+
+Explore related topics: [Sorting JSON Keys Alphabetically](/learn/sort-json-keys/), [Duplicate Keys in JSON: What Happens](/learn/json-duplicate-keys/).

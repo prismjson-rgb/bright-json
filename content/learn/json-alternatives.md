@@ -7,10 +7,10 @@ keyTerms: []
 relatedTools: [json-converter]
 relatedLearn: [json-vs-yaml, json-vs-protobuf, json-vs-toml]
 publishedAt: "2025-12-09"
-updatedAt: "2026-09-15"
+updatedAt: "2026-10-27"
 ---
 
-JSON is the right default for most situations. But there are legitimate cases where another format is a better fit. Understanding the alternatives - what they add, what they cost - helps you make an informed choice rather than a cargo-cult one.
+**Quick answer:** JSON is the right default, so reach for an alternative only for a specific reason: **JSON5** or **JSONC** when humans hand-edit the file and want comments, **YAML** for long configuration, **TOML** for flat configuration, **MessagePack** or **CBOR** when you want a binary wire format with JSON's data model, and **Protobuf** when you need a schema, versioning and the smallest possible payload. Each one costs you some of JSON's tooling ubiquity. Convert between the text formats with the [JSON Converter](/tools/json-converter/).
 
 ## JSON5 - JSON with quality-of-life improvements
 
@@ -108,6 +108,21 @@ An IETF standard (RFC 8949) similar to MessagePack. Designed to be decodable wit
 | Strongly-typed microservices | Protobuf |
 | Spreadsheet export | CSV |
 
+## Frequently asked questions
+
+**What is the best alternative to JSON?**
+There is no single answer - it depends on what JSON is costing you. YAML or TOML when humans hand-edit the file, MessagePack or CBOR when you want a binary encoding of the same data model, and Protobuf when you need a schema and the smallest possible payload.
+
+**Is YAML better than JSON?**
+For long configuration files that people edit by hand, often yes - it has comments and far less punctuation. For data exchange, no: YAML's grammar is much larger, its parsers disagree more, and its implicit type coercion surprises people.
+
+**When should I use Protobuf instead of JSON?**
+High-volume service-to-service traffic where payload size and CPU genuinely matter and both ends can share a schema. The cost is that payloads stop being human-readable and you take on schema distribution and versioning.
+
 ## Try it in JSON Prism
 
 If you have data in one of these formats and need it as JSON, the [JSON Converter](/tools/json-converter/) handles the most common conversions. For a detailed side-by-side comparison of JSON with XML and CSV specifically, see [JSON vs XML vs CSV](/learn/json-vs-xml-csv/).
+
+## Continue learning
+
+Explore related topics: [JSON vs JSONL (NDJSON): When to Use Each](/learn/json-vs-jsonl/), [JSON vs Protocol Buffers (Protobuf)](/learn/json-vs-protobuf/).

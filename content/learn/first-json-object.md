@@ -9,9 +9,10 @@ keyTerms: []
 relatedTools: [json-formatter, json-visual-editor]
 relatedLearn: [what-is-json, objects-arrays-depth, common-patterns]
 publishedAt: "2025-12-01"
+updatedAt: "2026-10-27"
 ---
 
-A JSON object is a collection of key-value pairs wrapped in curly braces `{}`. Think of it like a dictionary or a filled-in form - each field has a name (the key) and a value. Keys are always strings in double quotes. Values can be any of the [six JSON data types](/learn/six-data-types/).
+**Quick answer:** A JSON object is a set of **key-value pairs** inside curly braces: `{"name": "Alice", "age": 30}`. Keys are always strings in double quotes, values can be any of the [six JSON data types](/learn/six-data-types/), pairs are separated by commas, and there is **no comma after the last pair**. That is the entire structure - everything more complicated is just those same pieces nested. Build one field by field in the [JSON Visual Editor](/tools/json-visual-editor/).
 
 ```json
 {
@@ -91,6 +92,21 @@ Start small. Pick a thing you want to describe - a person, a product, a config s
 
 See [JSON Syntax Rules](/learn/syntax-rules/) for the full list of rules.
 
+## Frequently asked questions
+
+**How do I create a JSON object?**
+Open a curly brace, write a double-quoted key, a colon, then a value; separate pairs with commas; close the brace. The only rule beginners miss is that there is no comma after the last pair.
+
+**Do JSON keys have to be in quotes?**
+Yes, and specifically double quotes. `{name: "Alice"}` is valid JavaScript but invalid JSON; `{"name": "Alice"}` is correct.
+
+**Can a JSON object be empty?**
+Yes. `{}` is a valid object and also a valid complete JSON document. The same is true of an empty array, `[]`.
+
 ## Try it in JSON Prism
 
-Paste your JSON object into the [JSON Formatter](/tools/json-formatter/) to check indentation and structure at a glance. Once you have built something more complex, explore [The Six JSON Data Types](/learn/six-data-types/) to understand exactly what values you can use, or work through the full [Learn JSON](/tools/learn-json/) curriculum in order.
+Paste your JSON object into the [JSON Formatter](/tools/json-formatter/) to check indentation and structure at a glance. Once you have built something more complex, explore [The Six JSON Data Types](/learn/six-data-types/) to understand exactly what values you can use, or work through the full [Learn JSON](/learn/) curriculum in order.
+
+## Continue learning
+
+Use the [JSON tree and graph views](/learn/tree-vs-graph-view/) to explore nested objects, or learn when [merging JSON objects](/learn/merge-json-objects/) can overwrite a nested field.

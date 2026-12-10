@@ -78,3 +78,7 @@ Yes. Save the baseline response, paste it on one side and the new response on th
 
 **Does key order matter when comparing JSON?**
 No. JSON objects are unordered, so a structural diff treats reordered keys as identical. Only added, removed, or changed values count as differences.
+
+## Continue learning
+
+Explore related topics: [Merging JSON Objects: Shallow vs Deep](/learn/merge-json-objects/), [Duplicate Keys in JSON: What Happens](/learn/json-duplicate-keys/).

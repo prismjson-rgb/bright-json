@@ -5,9 +5,9 @@
 import { idbGet, idbSet } from "@/lib/json-prism-idb";
 import { readPreference } from "./local-preferences";
 import { restoreHistory, type JsonHistory } from "./json-history";
+import { LEGACY_TABS_KEY, WORKSPACE_SAMPLE } from "./workspace-start";
 
 const IDB_KEY = "json-prism-tabs-v1";
-const LEGACY_LS_KEY = "json-prism-tabs";
 
 export interface CurlMeta {
   command: string;
@@ -34,19 +34,7 @@ export interface TabsState {
 }
 
 function defaultTabs(): TabData[] {
-  const sample = JSON.stringify(
-    {
-      name: "JSON Prism",
-      version: "2.0.0",
-      description: "A modern, blazing-fast JSON formatter and viewer",
-      features: ["format", "minify", "validate", "tree view", "syntax highlighting"],
-      config: { theme: "dark", fontSize: 13 },
-      isAwesome: true,
-    },
-    null,
-    2
-  );
-  return [{ id: crypto.randomUUID(), name: "Untitled 1", json: sample }];
+  return [{ id: crypto.randomUUID(), name: "Untitled 1", json: WORKSPACE_SAMPLE }];
 }
 
 function normalizeTabsState(data: unknown): TabsState | null {
@@ -67,14 +55,14 @@ export async function loadTabs(): Promise<TabsState | null> {
     if (normalized) return normalized;
     if (fromIdb !== undefined) throw new Error("Stored tabs are invalid.");
 
-    const raw = readPreference(LEGACY_LS_KEY);
+    const raw = readPreference(LEGACY_TABS_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as unknown;
     const migrated = normalizeTabsState(parsed);
     if (!migrated) throw new Error("Legacy tabs are invalid.");
     await idbSet(IDB_KEY, migrated);
     try {
-      localStorage.removeItem(LEGACY_LS_KEY);
+      localStorage.removeItem(LEGACY_TABS_KEY);
     } catch {
       /* ignore */
     }
@@ -89,7 +77,7 @@ export async function saveTabs(state: TabsState): Promise<void> {
   try {
     await idbSet(IDB_KEY, state);
     try {
-      localStorage.removeItem(LEGACY_LS_KEY);
+      localStorage.removeItem(LEGACY_TABS_KEY);
     } catch {
       /* ignore */
     }

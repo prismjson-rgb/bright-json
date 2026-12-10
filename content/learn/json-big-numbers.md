@@ -70,3 +70,7 @@ Send it as a string (`"id": "12345..."`). Every language parses strings lossless
 
 **Does this affect other languages besides JavaScript?**
 The risk is worst in JavaScript because all numbers are doubles. Languages with native 64-bit integers can parse them fine - but if a JavaScript client is anywhere in the chain, strings are the safe choice.
+
+## Continue learning
+
+Explore related topics: [JSON in Go: Marshal, Unmarshal, and Struct Tags](/learn/json-in-go/).

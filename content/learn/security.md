@@ -8,9 +8,10 @@ keyTerms: []
 relatedTools: [json-best-practices-checker, json-validator]
 relatedLearn: [validate-webhook-payloads, escaping-special-chars]
 publishedAt: "2025-12-11"
+updatedAt: "2026-10-27"
 ---
 
-JSON is a data format, not an execution format - but that does not make it safe by default. When your application receives JSON from an untrusted source (a user, a third-party API, a webhook), a range of security issues can arise if you process it without care.
+**Quick answer:** JSON is data, not code - but parsing it safely still takes care. **Never use `eval()`**; use the real parser. Then validate against a schema before trusting any field, cap payload **size** and nesting **depth** to stop memory and stack-overflow attacks, escape on output to prevent XSS and SQL injection, and guard against **prototype pollution** from keys like `__proto__`. Treat every webhook and third-party response as untrusted input. Audit your handling with the [JSON Best Practices Checker](/tools/json-best-practices-checker/).
 
 ## Never use eval() to parse JSON
 
@@ -102,6 +103,21 @@ If your JSON Schema uses `pattern` keywords with complex regular expressions, an
 
 Set a maximum request body size on your API server. A 100MB JSON payload parsed in full before rejection wastes server resources. Reject oversized payloads at the HTTP layer before your application code touches them.
 
+## Frequently asked questions
+
+**Is it safe to parse untrusted JSON?**
+Yes, with a real parser - JSON is data and cannot execute. It stops being safe the moment you use `eval()`, which runs the input as code, or trust the parsed values without validating them.
+
+**What is prototype pollution in JSON?**
+An attack where attacker-controlled keys such as `__proto__` or `constructor` are merged into an object and alter the prototype chain, changing behavior across the whole application. Reject those keys on input, or build objects with `Object.create(null)` or a `Map`.
+
+**How do I protect a JSON endpoint against denial of service?**
+Cap the request body size and the nesting depth before parsing. Both checks are cheap, and together they stop the two classic attacks: memory exhaustion from a huge payload and stack overflow from a deeply nested one.
+
 ## Try it in JSON Prism
 
 The [JSON Validator](/tools/json-validator/) checks syntactic correctness before you process JSON. The [JSON Best Practices Checker](/tools/json-best-practices-checker/) flags structural patterns that commonly lead to bugs and security issues in production applications.
+
+## Continue learning
+
+Explore related topics: [How to Validate Webhook JSON Payloads](/learn/validate-webhook-payloads/), [Duplicate Keys in JSON: What Happens](/learn/json-duplicate-keys/).

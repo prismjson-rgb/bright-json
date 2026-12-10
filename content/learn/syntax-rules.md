@@ -8,9 +8,10 @@ keyTerms: []
 relatedTools: [json-validator, json-formatter]
 relatedLearn: [common-mistakes, valid-vs-invalid, what-is-json]
 publishedAt: "2025-12-04"
+updatedAt: "2026-10-27"
 ---
 
-JSON has a small, precise grammar. Break any of these rules and every parser will reject the document. The rules are simple enough to memorize in five minutes.
+**Quick answer:** JSON's grammar comes down to **seven rules**: keys must be double-quoted strings, strings use double quotes only, no trailing commas, no comments, `true`/`false`/`null` must be lowercase, numbers are unquoted, and the root must be a valid JSON value. Break any one of them and **every** parser rejects the entire document - JSON has no warnings and no partial parsing. Check a document against all seven at once with the [JSON Validator](/tools/json-validator/).
 
 ## The seven golden rules
 
@@ -106,3 +107,7 @@ Yes. `[1, "two", true, null]` is valid JSON - array elements don't need to share
 ## Try it in JSON Prism
 
 Run your JSON through the [JSON Validator](/tools/json-validator/) to catch any rule violations instantly. For a reference on which specific mistakes are most common and how to fix them, see [Common JSON Mistakes](/learn/common-mistakes/).
+
+## Continue learning
+
+Explore related topics: [The BOM Error: Unexpected Token at Position 0](/learn/json-bom-error/), [JSON vs TOML for Configuration](/learn/json-vs-toml/), [Duplicate Keys in JSON: What Happens](/learn/json-duplicate-keys/).

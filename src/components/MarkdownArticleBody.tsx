@@ -131,17 +131,22 @@ export function MarkdownArticleBody({
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[[rehypeHighlight, { detect: false, ignoreMissing: true }]]}
         components={{
-          p: ({ children }) => (
-            <p
-              className={
-                isLanding || isLearn
-                  ? "max-w-3xl text-[15px] leading-8 text-slate-400"
-                  : "text-sm leading-relaxed"
-              }
-            >
-              {children}
-            </p>
-          ),
+          p: ({ node, children }) => {
+            // Markdown wraps standalone images in a paragraph. The image renderer
+            // emits a figure, which needs a block container for valid HTML.
+            const Wrapper = node?.children.some((child) => child.type === "element" && child.tagName === "img") ? "div" : "p";
+            return (
+              <Wrapper
+                className={
+                  isLanding || isLearn
+                    ? "max-w-3xl text-[15px] leading-8 text-slate-400"
+                    : "text-sm leading-relaxed"
+                }
+              >
+                {children}
+              </Wrapper>
+            );
+          },
           ul: ({ children }) => (
             <ul
               className={

@@ -7,7 +7,7 @@ import {
 import { LearnArticlePage } from "@/components/LearnArticlePage";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { JsonLdScripts } from "@/components/JsonLdScripts";
-import { articleJsonLd, breadcrumbJsonLd, buildMetadata, faqJsonLd } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, buildMetadata, faqJsonLd, siteUrl } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getTutorialSections().map((s) => ({ slug: s.id }));
@@ -28,13 +28,13 @@ export async function generateMetadata({
     `Learn about ${section.title} in this JSON tutorial. Part of the complete JSON guide from JSON Prism.`;
 
   return buildMetadata({
-    title: `${title} | JSON Prism`,
-    description,
+    title: section.searchTitle || `${title} | JSON Prism`,
+    description: section.searchDescription || description,
     path: `/learn/${slug}/`,
     type: "article",
     keywords: section.keyTerms ?? [],
-    ogTitle: title,
-    twitterTitle: title,
+    ogTitle: section.searchTitle || title,
+    twitterTitle: section.searchTitle || title,
   });
 }
 
@@ -73,10 +73,23 @@ export default async function LearnArticleRoute({
   // pairs are parsed from the same markdown the page displays, so schema and
   // visible content cannot drift apart.
   const faqLd = section.faqs.length > 0 ? faqJsonLd(section.faqs) : null;
+  const learningResourceLd = {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: section.title,
+    description: section.metaDescription || section.excerpt,
+    url: siteUrl(path),
+    learningResourceType: "Lesson",
+    isPartOf: {
+      "@type": "LearningResource",
+      "@id": siteUrl(`/learn/#track-${section.level}`),
+      name: levelInfo?.label || section.level,
+    },
+  };
 
   return (
     <SiteLayout activeNav="learn" learnDesign>
-      <JsonLdScripts data={faqLd ? [jsonLd, breadcrumbLd, faqLd] : [jsonLd, breadcrumbLd]} />
+      <JsonLdScripts data={[jsonLd, learningResourceLd, breadcrumbLd, faqLd]} />
 
       <div className="learn-article-shell">
         <LearnArticlePage

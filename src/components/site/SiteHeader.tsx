@@ -24,6 +24,7 @@ export function SiteHeader({ activeNav }: SiteHeaderProps) {
         {/* Logo */}
         <Link
           href="/"
+          prefetch={false}
           className={`flex items-center gap-2.5 min-w-0 ${linkBase}`}
           aria-label="JSON Prism home"
         >
@@ -47,11 +48,12 @@ export function SiteHeader({ activeNav }: SiteHeaderProps) {
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-6 text-sm text-slate-300">
-          <Link href="/tools/" className={`${linkBase} ${active("tools")}`}>Tools</Link>
-          <Link href="/learn/" className={`${linkBase} ${active("learn")}`}>Learn</Link>
-          <Link href="/about/" className={`${linkBase} ${active("about")}`}>About</Link>
+          <Link href="/tools/" prefetch={false} className={`${linkBase} ${active("tools")}`}>Tools</Link>
+          <Link href="/learn/" prefetch={false} className={`${linkBase} ${active("learn")}`}>Learn</Link>
+          <Link href="/about/" prefetch={false} className={`${linkBase} ${active("about")}`}>About</Link>
           <Link
-            href="/"
+            href="/app/"
+            prefetch={false}
             className="rounded-full bg-cyan-300 px-4 py-2 text-sm font-semibold text-slate-950 transition-all hover:bg-cyan-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus-visible:outline-none"
           >
             Open App
@@ -61,7 +63,8 @@ export function SiteHeader({ activeNav }: SiteHeaderProps) {
         {/* Mobile: CTA + hamburger */}
         <div className="flex md:hidden items-center gap-2">
           <Link
-            href="/"
+            href="/app/"
+            prefetch={false}
             className="inline-flex min-h-11 items-center rounded-full bg-cyan-300 px-4 py-2 text-sm font-semibold text-slate-950 focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus-visible:outline-none"
           >
             Open App
@@ -92,6 +95,7 @@ export function SiteHeader({ activeNav }: SiteHeaderProps) {
             <Link
               key={href}
               href={href}
+              prefetch={false}
               onClick={() => setOpen(false)}
               className={`block rounded-xl px-4 py-3 text-sm font-medium transition-colors hover:bg-white/[0.05] hover:text-cyan-200 ${
                 activeNav === nav

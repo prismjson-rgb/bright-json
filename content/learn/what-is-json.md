@@ -8,10 +8,10 @@ keyTerms: [JSON, data interchange, API, lightweight, text-based]
 relatedTools: [json-formatter, json-validator]
 relatedLearn: [six-data-types, syntax-rules, json-vs-xml-csv]
 publishedAt: "2025-12-01"
-updatedAt: "2026-09-15"
+updatedAt: "2026-10-27"
 ---
 
-JSON stands for JavaScript Object Notation. It is a lightweight, text-based format for storing and exchanging data between systems. Standardized as ECMA-404 and [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html), JSON is widely used by web APIs. It is human-readable and straightforward for programs to parse.
+**Quick answer:** JSON (**JavaScript Object Notation**) is a lightweight, text-based format for storing and exchanging data between systems. It holds six value types - string, number, boolean, null, object, array - and is standardized as **ECMA-404** and [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html). Nearly every web API speaks it, because it stays readable by humans while being trivial for programs to parse in any language. Paste a payload into the [JSON Formatter](/tools/json-formatter/) to see its structure.
 
 ## What does JSON look like?
 
@@ -72,8 +72,23 @@ No. JSON is a text format; a JavaScript object is a value in memory. After parsi
 - JSON does not support functions, `undefined`, or `Date` objects
 - JSON is language-independent - Python, Go, Java, and Rust all parse it natively
 
+## Frequently asked questions
+
+**What does JSON stand for?**
+JavaScript Object Notation. The name comes from JavaScript, whose object literal syntax JSON borrowed, but JSON itself is language-independent - every mainstream language has a parser in its standard library or a well-established one.
+
+**Is JSON a programming language?**
+No. JSON is a data format. It has no variables, functions, logic or execution - only values. That restriction is the point: it is what makes JSON safe to exchange between systems that do not trust each other.
+
+**What is JSON actually used for?**
+Mostly four things: request and response bodies in web APIs, configuration files, structured log records, and semi-structured columns in databases such as PostgreSQL's `jsonb`.
+
 ## Try it in JSON Prism
 
 Paste any JSON into the [JSON Formatter](/tools/json-formatter/) to instantly pretty-print and explore it. Run it through the [JSON Validator](/tools/json-validator/) to confirm it is syntactically correct before using it in your code.
 
-This page is lesson one. If you want the whole path rather than a single answer, [Learn JSON](/tools/learn-json/) sequences every lesson from syntax basics through schema, performance, and security.
+This page is lesson one. If you want the whole path rather than a single answer, [Learn JSON](/learn/) sequences every lesson from syntax basics through schema, performance, and security.
+
+## Continue learning
+
+See how [tree and graph views](/learn/tree-vs-graph-view/) help you read the same JSON structure.

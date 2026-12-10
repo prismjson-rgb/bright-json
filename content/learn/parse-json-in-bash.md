@@ -88,3 +88,7 @@ Emit one compact element per line with `jq -c '.array[]'` and `read` each line i
 
 **How do I get a value without the surrounding quotes?**
 Use `jq -r` (raw output), e.g. `jq -r '.name'`. Without `-r`, jq prints JSON-encoded strings that keep their double quotes.
+
+## Continue learning
+
+Explore related topics: [JSON in Go: Marshal, Unmarshal, and Struct Tags](/learn/json-in-go/), [Parsing JSON in JavaScript](/learn/parse-json-javascript/), [JSON in PostgreSQL: json vs jsonb](/learn/json-in-postgres/), [The BOM Error: Unexpected Token at Position 0](/learn/json-bom-error/).

@@ -19,15 +19,15 @@ export function LearnHeader({ ids }: { ids: string[] }) {
   return (
     <header className="learn-header">
       <div className="learn-header-inner">
-        <Link href="/" className="learn-brand" aria-label="JSON Prism home"><Image src="/logo-transparent.png" width={24} height={24} alt="" /> <span>JSON Prism</span></Link>
+        <Link href="/" prefetch={false} className="learn-brand" aria-label="JSON Prism home"><Image src="/logo-transparent.png" width={24} height={24} alt="" /> <span>JSON Prism</span></Link>
         <nav aria-label="Learn navigation" className="learn-header-nav">
-          {links.map((link) => <Link key={link.label} href={link.href} aria-current={link.current ? "page" : undefined}>{link.label}</Link>)}
+          {links.map((link) => <Link key={link.label} href={link.href} prefetch={false} aria-current={link.current ? "page" : undefined}>{link.label}</Link>)}
         </nav>
         <LearnProgressMeter ids={ids} />
-        <Link href="/" className="learn-open-app">Open app</Link>
+        <Link href="/app/" prefetch={false} className="learn-open-app">Open app</Link>
         <button type="button" className="learn-menu-button" aria-label={open ? "Close Learn menu" : "Open Learn menu"} aria-expanded={open} aria-controls="learn-mobile-navigation" onClick={() => setOpen((value) => !value)}>{open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}</button>
       </div>
-      {open && <nav id="learn-mobile-navigation" aria-label="Mobile Learn navigation" className="learn-mobile-menu">{links.map((link) => <Link key={link.label} href={link.href} aria-current={link.current ? "page" : undefined} onClick={() => setOpen(false)}>{link.label}</Link>)}</nav>}
+      {open && <nav id="learn-mobile-navigation" aria-label="Mobile Learn navigation" className="learn-mobile-menu">{links.map((link) => <Link key={link.label} href={link.href} prefetch={false} aria-current={link.current ? "page" : undefined} onClick={() => setOpen(false)}>{link.label}</Link>)}</nav>}
     </header>
   );
 }

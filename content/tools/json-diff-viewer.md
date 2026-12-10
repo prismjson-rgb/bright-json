@@ -86,3 +86,7 @@ The JSON Diff Viewer compares two JSON documents side by side and highlights eve
 **Before/after transform validation** - when a script maps or transforms JSON from one format to another, diff the input against the output to confirm only the intended changes occurred. Pair this with [JSON Formatter](/tools/json-formatter/) to normalize both sides before comparing.
 
 For patterns that commonly appear in JSON comparisons, see [Common JSON Patterns](/learn/common-patterns/).
+
+## Learn more
+
+Explore related lessons: [Sorting JSON Keys Alphabetically](/learn/sort-json-keys/), [Merging JSON Objects: Shallow vs Deep](/learn/merge-json-objects/).

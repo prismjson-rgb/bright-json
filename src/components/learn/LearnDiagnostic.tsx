@@ -13,7 +13,7 @@ const ISSUE_LESSON: Record<string, string> = {
   "surrounding-text": "fixing-llm-json", syntax: "json-parse-error-position",
 };
 
-export function LearnDiagnostic({ lessons, compact = false }: { lessons: TutorialSection[]; compact?: boolean }) {
+export function LearnDiagnostic({ lessons, compact = false }: { lessons: Array<Pick<TutorialSection, "id" | "title">>; compact?: boolean }) {
   const [value, setValue] = useState("");
   const [fixError, setFixError] = useState("");
   const diagnosis = useMemo(() => {

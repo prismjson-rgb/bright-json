@@ -86,3 +86,9 @@ The trailing comma after `"premium"` and the single-quoted string around `Dana` 
 **When ingesting third-party data** - external JSON feeds and export files are often malformed. Validating before importing saves debugging time downstream.
 
 For a deeper explanation of what separates valid from invalid JSON, see [Valid vs Invalid JSON](/learn/valid-vs-invalid/). For a list of the most frequent errors developers encounter, see [Common JSON Mistakes](/learn/common-mistakes/).
+
+For a parser-specific explanation, browse the [JSON error message guide](/learn/errors/).
+
+## Learn more
+
+Explore related lessons: [How to Validate Webhook JSON Payloads](/learn/validate-webhook-payloads/), [The BOM Error: Unexpected Token at Position 0](/learn/json-bom-error/), [Duplicate Keys in JSON: What Happens](/learn/json-duplicate-keys/).

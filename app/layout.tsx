@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import Script from "next/script";
-import { Providers } from "@/components/Providers";
-import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 import "./home-guide.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  display: "swap",
+  display: "optional",
   variable: "--font-inter",
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  display: "swap",
+  display: "optional",
   variable: "--font-jetbrains",
+  preload: false,
   weight: ["400", "600"],
 });
 
@@ -64,25 +63,35 @@ export default function RootLayout({
         </noscript>
         <a
           href="#skip-nav"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-md"
+          className="sr-only [font-family:system-ui,sans-serif] focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-md"
         >
           Skip to content
         </a>
-        <Providers>
-          <div id="skip-nav" />
-          {children}
-          <Toaster />
-        </Providers>
-        {/* Google Tag Manager */}
-        <Script
+        <div id="skip-nav" />
+        {children}
+        {/* GTM also loads PostHog. Keep that work behind a real interaction. */}
+        {/* eslint-disable-next-line @next/next/next-script-for-ga -- Install the trigger before hydration without loading GTM. */}
+        <script
           id="gtm"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WMZSRR3M');`,
+            __html: `(function(){
+  var events = ['pointerdown', 'keydown', 'wheel'];
+  function load() {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WMZSRR3M';
+    document.head.appendChild(tag);
+  }
+  function activate(event) {
+    if (!event.isTrusted) return;
+    events.forEach(function(type) { window.removeEventListener(type, activate, true); });
+    if (window.requestIdleCallback) window.requestIdleCallback(load, { timeout: 1000 });
+    else window.setTimeout(load, 0);
+  }
+  events.forEach(function(type) { window.addEventListener(type, activate, { capture: true, passive: true }); });
+})();`,
           }}
         />
       </body>

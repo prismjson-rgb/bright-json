@@ -8,9 +8,10 @@ keyTerms: []
 relatedTools: [json-formatter, json-validator, json-to-string, string-to-json]
 relatedLearn: [parse-json-javascript, parse-json-python, pretty-vs-minified]
 publishedAt: "2025-12-08"
+updatedAt: "2026-10-27"
 ---
 
-`JSON.parse()` converts a JSON string into a JavaScript object. `JSON.stringify()` does the opposite - it converts a JavaScript object into a JSON string. These two functions are the core of [parsing JSON in JavaScript](/learn/parse-json-javascript/), in the browser and in Node.js. Every other language has equivalents with the same semantics - see [Python](/learn/parse-json-python/) and [Go](/learn/json-in-go/).
+**Quick answer:** `JSON.parse()` turns a JSON **string into a JavaScript object**; `JSON.stringify()` turns an **object back into a string**. `stringify` silently drops `undefined`, functions and symbols, converts `Date` objects to ISO strings, and throws on circular references. Both take extra arguments - a `reviver` for `parse`, a `replacer` and an indent width for `stringify`. Every language has equivalents with the same semantics; see [Python](/learn/parse-json-python/) and [Go](/learn/json-in-go/). Convert between the two forms in [String to JSON](/tools/string-to-json/).
 
 ## JSON.parse() - string to object
 
@@ -115,6 +116,20 @@ console.log(obj.createdAt instanceof Date); // true
 - Go: `json.Unmarshal()` / `json.Marshal()`
 - Java: Jackson `ObjectMapper.readValue()` / `writeValueAsString()`
 - Ruby: `JSON.parse()` / `JSON.generate()`
+
+## Frequently asked questions
+
+**What is the difference between JSON.parse and JSON.stringify?**
+`JSON.parse()` goes from a JSON string to a JavaScript value. `JSON.stringify()` goes the other way, from a value to a JSON string. Parse when data arrives, stringify when it leaves.
+
+**Why does JSON.stringify drop some of my fields?**
+Because `undefined`, functions and symbols have no JSON representation. In an object those keys are omitted entirely; inside an array the same values become `null`, which changes the array's length semantics rather than shortening it.
+
+**How do I pretty-print JSON with JSON.stringify?**
+Pass the indent as the third argument: `JSON.stringify(value, null, 2)`. The second argument is the replacer, so it has to be filled - `null` means "no replacer".
+
+**Why does JSON.stringify throw a TypeError on my object?**
+Almost always a circular reference - an object that reaches itself through its own properties. JSON has no way to express that, so the call throws rather than looping forever.
 
 ## Try it in JSON Prism
 

@@ -4,8 +4,7 @@
  */
 
 import { openDB, type IDBPDatabase } from "idb";
-
-const DB_NAME = "bright-json-app";
+import { WORKSPACE_DB_NAME } from "./workspace-start";
 const DB_VERSION = 1;
 const STORE = "kv";
 
@@ -13,7 +12,7 @@ let dbPromise: Promise<IDBPDatabase> | null = null;
 
 function getDb(): Promise<IDBPDatabase> {
   if (!dbPromise) {
-    const opening = openDB(DB_NAME, DB_VERSION, {
+    const opening = openDB(WORKSPACE_DB_NAME, DB_VERSION, {
       upgrade(db) {
         if (!db.objectStoreNames.contains(STORE)) {
           db.createObjectStore(STORE);

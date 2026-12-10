@@ -82,3 +82,7 @@ A schema's `type` keyword does exactly this - `"age": { "type": "integer" }` rej
 
 **What should I do when validation fails?**
 Log the specific errors, and optionally re-prompt the model with them so it can correct the response. Don't let unvalidated data flow into the rest of your app.
+
+## Continue learning
+
+Explore related topics: [How to Validate Webhook JSON Payloads](/learn/validate-webhook-payloads/).

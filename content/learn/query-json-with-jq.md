@@ -89,3 +89,7 @@ Use `map(select(condition))`, e.g. `.users | map(select(.active))` keeps only el
 
 **Should I use jq or JSONPath?**
 Use JSONPath to pluck values with a short path expression, especially when it's embedded in another language. Use jq when you need to filter, reshape, group, or compute - it's a full transformation language.
+
+## Continue learning
+
+Explore related topics: [JSON Tree View vs Graph View: Which to Use](/learn/tree-vs-graph-view/), [JSON vs JSONL (NDJSON): When to Use Each](/learn/json-vs-jsonl/).

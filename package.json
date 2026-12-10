@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "npm run generate:content && next dev",
     "build": "npm run generate:content && npm run types:edge && next build",
-    "generate:content": "node scripts/generate-content.cjs && node scripts/generate-openapi.mjs",
+    "generate:content": "node scripts/generate-content.cjs && node scripts/generate-openapi.mjs && node scripts/generate-llms-txt.mjs",
     "types:edge": "wrangler types edge/worker-configuration.d.ts",
     "generate:learn": "node scripts/generate-learn-content.cjs",
     "start": "wrangler dev --port 3000",

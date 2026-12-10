@@ -72,3 +72,7 @@ Yes. A `.proto` file defines the message shape and field numbers, and is require
 
 **Can I convert Protobuf to JSON?**
 Yes - most Protobuf libraries can serialize a message to JSON (and back) given the schema, which is handy for logging and debugging the otherwise-opaque binary.
+
+## Continue learning
+
+Explore related topics: [JSON vs JSONL (NDJSON): When to Use Each](/learn/json-vs-jsonl/), [JSON vs TOML for Configuration](/learn/json-vs-toml/).

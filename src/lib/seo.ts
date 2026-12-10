@@ -103,11 +103,14 @@ export function websiteJsonLd(description: string) {
   };
 }
 
-export function itemListJsonLd(items: Array<{ name: string; url: string }>) {
+export function itemListJsonLd(
+  items: Array<{ name: string; url: string }>,
+  name = "JSON Prism tools"
+) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "JSON Prism tools",
+    name,
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,

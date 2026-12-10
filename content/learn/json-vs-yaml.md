@@ -86,3 +86,7 @@ JSON. It's the universal standard for APIs, parses natively in browsers, and avo
 
 **Can I convert JSON to YAML online?**
 Yes. [JSON to YAML](/tools/json-to-yaml/) does exactly that in the browser, with nothing uploaded; the general [JSON Converter](/tools/json-converter/) also handles XML and CSV.
+
+## Continue learning
+
+Explore related topics: [JSON vs Protocol Buffers (Protobuf)](/learn/json-vs-protobuf/), [JSON vs TOML for Configuration](/learn/json-vs-toml/).

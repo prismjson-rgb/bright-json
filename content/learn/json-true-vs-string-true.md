@@ -2,6 +2,8 @@
 title: "true vs \"true\": Booleans and Strings in JSON"
 metaTitle: "JSON true vs \"true\": Boolean or String?"
 metaDescription: "true and \"true\" are different types in JSON, and so are 5 and \"5\". Learn why the quotes matter and how type confusion causes silent bugs."
+searchTitle: "JSON true vs \"true\": Boolean or String? Explained"
+searchDescription: "JSON true and false are booleans; \"true\" is a string. Learn the difference, why quotes matter, and how type confusion causes silent bugs."
 level: intermediate
 order: 46
 keyTerms: [json boolean, type coercion, string vs boolean, quotes, json types]

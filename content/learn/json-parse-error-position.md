@@ -70,3 +70,7 @@ The reported position is where the parser stopped, not always where the mistake 
 
 **How do I turn a position into a line and column?**
 Slice the text up to the position and count the newlines for the line number; the column is the offset since the last newline. Tools like the JSON Debugger do this for you.
+
+## Continue learning
+
+Explore related topics: [Parsing JSON in Bash with jq](/learn/parse-json-in-bash/).

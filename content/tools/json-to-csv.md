@@ -8,7 +8,7 @@ appHref: /app/?tool=json-to-csv
 badge: Transform
 order: 7.1
 keywords: [json to csv, convert json to csv, json to csv converter, json array to csv]
-relatedTools: [json-converter, json-formatter, json-validator]
+relatedTools: [csv-to-json, json-converter, json-formatter, json-validator]
 relatedLearn: [convert-json-to-csv, json-vs-xml-csv]
 highlights:
   - Nested objects flatten to dot-notation columns automatically

@@ -8,7 +8,7 @@ appHref: /app/?tool=json-converter
 badge: Transform
 order: 7
 keywords: [json to yaml, json to xml, json to csv]
-relatedTools: [json-to-csv, json-to-yaml, json-to-xml, json-formatter, json-trimmer, json-to-string]
+relatedTools: [json-to-csv, csv-to-json, json-to-yaml, yaml-to-json, json-to-typescript, json-to-xml, json-formatter, json-trimmer, json-to-string]
 relatedLearn: [convert-json-to-csv, json-vs-xml-csv, json-vs-yaml]
 highlights:
   - Multiple output formats
@@ -75,8 +75,15 @@ The nested `items` array is the kind of structure that requires attention when t
 
 ## Related tools and articles
 
+- [CSV to JSON Converter](/tools/csv-to-json/) - turn spreadsheet rows into an array of JSON objects
+- [YAML to JSON Converter](/tools/yaml-to-json/) - convert YAML configuration into JSON
+- [JSON to TypeScript Converter](/tools/json-to-typescript/) - generate TypeScript types from an example
 - [JSON Formatter](/tools/json-formatter/) - pretty-print and validate before converting to avoid producing malformed output in the target format
 - [JSON Trimmer](/tools/json-trimmer/) - strip trailing commas and comments from loose JSON so it converts cleanly
 - [JSON to String](/tools/json-to-string/) - escape JSON into a quoted string literal for embedding in code or config values
 - [JSON vs XML and CSV](/learn/json-vs-xml-csv/) - understand the structural trade-offs before choosing a target format
 - [JSON Alternatives](/learn/json-alternatives/) - broader overview of when YAML, TOML, or other formats are a better fit than JSON
+
+## Learn more
+
+Explore related lessons: [JSON vs JSONL (NDJSON): When to Use Each](/learn/json-vs-jsonl/), [JSON vs Protocol Buffers (Protobuf)](/learn/json-vs-protobuf/), [JSON vs TOML for Configuration](/learn/json-vs-toml/), [Dates in JSON: The Right Way](/learn/json-dates/).

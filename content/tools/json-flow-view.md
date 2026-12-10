@@ -76,3 +76,7 @@ The JSON Flow View renders your JSON as an interactive graph - each object and a
 **Debugging unfamiliar payloads** - when you receive a complex webhook or third-party event and don't know what the structure looks like, the graph gives you an immediate overview before you drill into individual fields.
 
 For a deep dive on how JSON nesting works, see [Objects and Arrays in Depth](/learn/objects-arrays-depth/).
+
+## Learn more
+
+Explore related lessons: [JSON Tree View vs Graph View: Which to Use](/learn/tree-vs-graph-view/), [JSONPath - Query JSON Like SQL](/learn/jsonpath/).

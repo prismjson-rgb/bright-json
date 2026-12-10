@@ -82,3 +82,7 @@ JSON object keys must be strings, so `json.dumps` converts dict keys to strings 
 
 **How do I serialize a datetime to JSON in Python?**
 `datetime` isn't JSON-serializable. Convert it to an ISO 8601 string with `.isoformat()` first, or pass a `default=` function to `json.dumps` that handles it.
+
+## Continue learning
+
+Explore related topics: [JSON in Go: Marshal, Unmarshal, and Struct Tags](/learn/json-in-go/), [Parsing JSON in JavaScript](/learn/parse-json-javascript/), [JSON in PostgreSQL: json vs jsonb](/learn/json-in-postgres/), [Parsing JSON in Bash with jq](/learn/parse-json-in-bash/), [The BOM Error: Unexpected Token at Position 0](/learn/json-bom-error/), [JSONPath - Query JSON Like SQL](/learn/jsonpath/).

@@ -1,0 +1,103 @@
+# JSON Prism
+
+> Browser-based JSON workspace: format, validate, diff, convert, query and share JSON.
+> Every tool runs client-side - payloads are not uploaded to a server.
+
+Every page below is also available as Markdown: request it with the header
+`Accept: text/markdown` and the same URL returns the source text instead of HTML.
+
+## Tools (27)
+
+- [JSON Formatter](https://jsonprism.com/tools/json-formatter/): Clean up minified or messy JSON with a fast browser-based formatter that keeps data local
+- [JSON Validator](https://jsonprism.com/tools/json-validator/): Check whether JSON is valid before it breaks a deployment, import, or API request
+- [JSON Schema Validator](https://jsonprism.com/tools/json-schema-validator/): Check whether JSON satisfies a JSON Schema, not just whether it parses
+- [JSON Tree View](https://jsonprism.com/tools/json-tree-view/): Browse large JSON documents with expand, collapse, and search-friendly structure
+- [JSON Visual Editor](https://jsonprism.com/tools/json-visual-editor/): Edit JSON online without hand-editing commas, brackets, or quote marks
+- [JSON Flow View](https://jsonprism.com/tools/json-flow-view/): Turn nested JSON into a visual map when raw text and trees are not enough
+- [JSON Diff Viewer](https://jsonprism.com/tools/json-diff-viewer/): Review payload changes faster with a dedicated JSON comparison workflow
+- [JSON Converter](https://jsonprism.com/tools/json-converter/): Reformat JSON into the output your workflow needs next
+- [JSON to CSV Converter](https://jsonprism.com/tools/json-to-csv/): Turn a JSON array of objects into a clean, spreadsheet-ready CSV file
+- [CSV to JSON Converter](https://jsonprism.com/tools/csv-to-json/): Turn a CSV table into an array of JSON objects without uploading your data
+- [JSON to YAML Converter](https://jsonprism.com/tools/json-to-yaml/): Turn JSON into readable YAML for configs, Kubernetes manifests, and CI pipelines
+- [YAML to JSON Converter](https://jsonprism.com/tools/yaml-to-json/): Convert YAML configuration and data into JSON locally in your browser
+- [JSON to XML Converter](https://jsonprism.com/tools/json-to-xml/): Turn JSON into well-formed XML for legacy APIs, SOAP services, and XML-based pipelines
+- [JSON to TypeScript Converter](https://jsonprism.com/tools/json-to-typescript/): Generate a TypeScript type from sample JSON in your browser
+- [JSON to String Converter](https://jsonprism.com/tools/json-to-string/): Turn JSON into a safely escaped string you can drop straight into code
+- [String to JSON Converter](https://jsonprism.com/tools/string-to-json/): Paste an escaped string and get clean, readable JSON back
+- [JSON Debugger](https://jsonprism.com/tools/json-debugger/): Find and fix JSON syntax problems without guessing where the payload broke
+- [JSON Trimmer](https://jsonprism.com/tools/json-trimmer/): Clean permissive input so it becomes strict JSON ready for tooling and production systems
+- [AI JSON Cleaner](https://jsonprism.com/tools/ai-json-cleaner/): Recover structured JSON from LLM output that is wrapped in commentary, markdown, or partial formatting
+- [JSON Minimal Mode](https://jsonprism.com/tools/json-minimal-mode/): Produce smaller payloads by selecting only the useful branches of a document
+- [JSON Structure Analyzer](https://jsonprism.com/tools/json-structure-analyzer/): Get high-level metrics that explain the structure and size of a JSON document
+- [JSON Best Practices Checker](https://jsonprism.com/tools/json-best-practices-checker/): Run a lightweight quality pass on JSON structure before it becomes technical debt
+- [JSON Token Estimator](https://jsonprism.com/tools/json-token-estimator/): Understand the likely token footprint of JSON before it reaches an LLM
+- [JSON Mock Generator](https://jsonprism.com/tools/json-mock-generator/): Create sample JSON faster when you need believable structures for testing and demos
+- [JSON Share Links](https://jsonprism.com/tools/json-share-links/): Share JSON safely through URL-based workflows that stay browser first
+- [JSON Notes](https://jsonprism.com/tools/json-notes/): Add context to payload reviews without switching into a separate notes app
+- [JSON Bundle Viewer](https://jsonprism.com/tools/json-bundle-viewer/): Group several JSON documents into one portable, review-friendly bundle
+
+## Learn (56)
+
+- [What is JSON?](https://jsonprism.com/learn/what-is-json/): JSON (JavaScript Object Notation) is a lightweight data format used by web APIs and applications
+- [JSON vs XML vs CSV](https://jsonprism.com/learn/json-vs-xml-csv/): Compare JSON, XML, and CSV with examples, strengths, limitations, and guidance on when to use each data format
+- [The Six JSON Data Types](https://jsonprism.com/learn/six-data-types/): String, number, boolean, null, object, array - JSON's six data types explained clearly, with real examples for each
+- [JSON Syntax Rules - The Golden Rules](https://jsonprism.com/learn/syntax-rules/): The exact JSON syntax rules for quoted keys, commas, and comments, explained with valid and invalid examples side by side
+- [Your First JSON Object](https://jsonprism.com/learn/first-json-object/): Write your first JSON object with clear examples of keys, values, commas, data types, and common beginner mistakes
+- [Objects and Arrays in Depth](https://jsonprism.com/learn/objects-arrays-depth/): Understand JSON objects, arrays, nesting, ordered lists, key-value pairs, and practical patterns for structured data
+- [Common JSON Patterns](https://jsonprism.com/learn/common-patterns/): Learn the most common JSON patterns: list of objects, nested config, key-value lookup
+- [Valid vs Invalid JSON](https://jsonprism.com/learn/valid-vs-invalid/): Learn what makes JSON valid or invalid, with examples of trailing commas, single quotes, comments, and unsupported values
+- [JSON in REST APIs](https://jsonprism.com/learn/json-in-apis/): Learn how JSON powers REST APIs
+- [Parsing and Stringifying](https://jsonprism.com/learn/parse-stringify/): Convert JSON text to objects with JSON.parse
+- [Pretty Print vs Minified](https://jsonprism.com/learn/pretty-vs-minified/): Learn the difference between pretty-printed and minified JSON, when to use each format, and how formatting affects file size
+- [JSON Schema - Structure Your Data](https://jsonprism.com/learn/json-schema-basics/): JSON Schema defines and validates JSON structure
+- [Escaping and Special Characters](https://jsonprism.com/learn/escaping-special-chars/): Learn how JSON escaping works for quotes, backslashes, newlines, tabs, Unicode characters, and other special string values
+- [Common JSON Mistakes and Fixes](https://jsonprism.com/learn/common-mistakes/): Avoid the most common JSON errors: trailing commas, single quotes, unquoted keys, and JavaScript-only values
+- [JSONPath - Query JSON Like SQL](https://jsonprism.com/learn/jsonpath/): JSONPath lets you query JSON like XPath for XML
+- [Performance: Large JSON Files](https://jsonprism.com/learn/performance-large-files/): Learn how to handle large JSON files with streaming parsers, Web Workers, pagination, compression, and payload reduction
+- [JSON Security Best Practices](https://jsonprism.com/learn/security/): Secure your JSON handling: prevent injection, validate with schema, limit depth, sanitize output
+- [JSON Alternatives: When to Use What](https://jsonprism.com/learn/json-alternatives/): Compare JSON with JSON5, JSONC, YAML, TOML, MessagePack, Protobuf, and CBOR so you can choose the right data format
+- [How to Fix Broken JSON from ChatGPT, Claude & Other LLMs](https://jsonprism.com/learn/fixing-llm-json/): LLMs often return JSON wrapped in markdown, with trailing commas, comments, or truncation
+- [JSON Tree View vs Graph View: Which to Use](https://jsonprism.com/learn/tree-vs-graph-view/): Tree view and graph view both visualize JSON, but they solve different problems
+- [How to Compare Two JSON Files](https://jsonprism.com/learn/comparing-json-files/): Comparing JSON by line misses real changes
+- [JSON vs YAML: Differences and When to Use Each](https://jsonprism.com/learn/json-vs-yaml/): JSON and YAML both store structured data, but suit different jobs
+- [Trailing Commas in JSON: Why They Break Parsing](https://jsonprism.com/learn/fixing-trailing-commas/): A trailing comma is the most common JSON syntax error
+- [How to Convert JSON to CSV](https://jsonprism.com/learn/convert-json-to-csv/): Convert JSON to CSV the right way: flatten arrays of objects into rows and columns, handle nested fields, and avoid broken spreadsheets
+- [How to Validate Webhook JSON Payloads](https://jsonprism.com/learn/validate-webhook-payloads/): Webhooks from Stripe, GitHub, and Shopify send JSON you don't control
+- [How to Count JSON Tokens for LLMs](https://jsonprism.com/learn/count-json-tokens-llm/): JSON is token-heavy in LLM prompts
+- [Unexpected Token in JSON at Position 0](https://jsonprism.com/learn/unexpected-token-in-json/): "Unexpected token < in JSON at position 0" almost always means you got HTML, not JSON
+- [Unexpected End of JSON Input](https://jsonprism.com/learn/unexpected-end-of-json-input/): "Unexpected end of JSON input" means the parser ran out of data
+- [Reading the Position in a JSON Parse Error](https://jsonprism.com/learn/json-parse-error-position/): JSON errors report a position like "at position 42"
+- [Single Quotes in JSON: Why They're Invalid](https://jsonprism.com/learn/fix-single-quotes-json/): JSON requires double quotes for every key and string
+- [Unquoted Keys in JSON: The Fix](https://jsonprism.com/learn/fix-unquoted-keys-json/): JSON requires every property name to be a double-quoted string
+- [The BOM Error: Unexpected Token at Position 0](https://jsonprism.com/learn/json-bom-error/): An invisible byte-order mark at the start of a file causes "Unexpected token in JSON at position 0"
+- [Missing Comma in JSON: How to Spot It](https://jsonprism.com/learn/missing-comma-json/): A missing comma between two members is a top JSON error
+- [Cleaning JSON from ChatGPT and LLMs](https://jsonprism.com/learn/clean-chatgpt-json/): ChatGPT can wrap JSON in code fences or add chatter
+- [Repairing Truncated LLM JSON](https://jsonprism.com/learn/repair-truncated-llm-json/): LLMs hit token limits mid-response, leaving JSON with unclosed brackets and strings
+- [Getting Reliable JSON from LLMs](https://jsonprism.com/learn/reliable-json-from-llms/): Stop parsing LLM JSON with regex
+- [Validating LLM JSON Against a Schema](https://jsonprism.com/learn/validate-llm-json-schema/): Even valid JSON from an LLM can have the wrong shape
+- [JSON vs JSONL (NDJSON): When to Use Each](https://jsonprism.com/learn/json-vs-jsonl/): JSONL stores one JSON object per line; JSON stores one document
+- [JSON5 vs JSONC: Comments in JSON](https://jsonprism.com/learn/json5-vs-jsonc/): Plain JSON forbids comments and trailing commas
+- [JSON vs Protocol Buffers (Protobuf)](https://jsonprism.com/learn/json-vs-protobuf/): JSON is human-readable text; Protobuf is a compact binary format with a schema
+- [JSON vs TOML for Configuration](https://jsonprism.com/learn/json-vs-toml/): TOML is built for human-edited config; JSON is built for data interchange
+- [Dates in JSON: The Right Way](https://jsonprism.com/learn/json-dates/): JSON has no date type
+- [Big Numbers in JSON: Avoiding Precision Loss](https://jsonprism.com/learn/json-big-numbers/): Large integers like 64-bit IDs silently lose precision when JSON is parsed in JavaScript
+- [null vs Missing Key vs Empty String in JSON](https://jsonprism.com/learn/json-null-vs-missing/): An explicit null, an absent key, and an empty string are three different states in JSON
+- [Duplicate Keys in JSON: What Happens](https://jsonprism.com/learn/json-duplicate-keys/): JSON doesn't forbid duplicate object keys, but parsers disagree on what to do
+- [true vs "true": Booleans and Strings in JSON](https://jsonprism.com/learn/json-true-vs-string-true/): true and "true" are different types in JSON, and so are 5 and "5"
+- [How to Flatten Nested JSON](https://jsonprism.com/learn/flatten-nested-json/): Deeply nested JSON is hard to query and export
+- [Merging JSON Objects: Shallow vs Deep](https://jsonprism.com/learn/merge-json-objects/): Combining two JSON objects sounds simple until nested keys collide
+- [Sorting JSON Keys Alphabetically](https://jsonprism.com/learn/sort-json-keys/): Sorting object keys makes JSON deterministic - smaller git diffs, fewer merge conflicts, stable hashes
+- [Querying JSON with jq](https://jsonprism.com/learn/query-json-with-jq/): jq is the command-line tool for slicing, filtering, and reshaping JSON
+- [Minifying JSON: Smaller Payloads](https://jsonprism.com/learn/minify-json/): Minifying removes whitespace to shrink JSON for transport
+- [Parsing JSON in Python](https://jsonprism.com/learn/parse-json-python/): Python's json module maps cleanly to dicts and lists
+- [Parsing JSON in JavaScript](https://jsonprism.com/learn/parse-json-javascript/): JSON.parse and JSON.stringify are built into JavaScript
+- [JSON in PostgreSQL: json vs jsonb](https://jsonprism.com/learn/json-in-postgres/): Postgres has two JSON types
+- [Parsing JSON in Bash with jq](https://jsonprism.com/learn/parse-json-in-bash/): Bash can't parse JSON natively - use jq
+- [JSON in Go: Marshal, Unmarshal, and Struct Tags](https://jsonprism.com/learn/json-in-go/): Go's encoding/json maps JSON to structs via tags
+
+## API
+
+- [OpenAPI description](https://jsonprism.com/openapi.json): share-link service, OpenAPI 3.1
+- [API guide](https://jsonprism.com/api.md): endpoints and usage
+- [Authentication](https://jsonprism.com/auth.md): how the share API authenticates requests
+- [API catalog](https://jsonprism.com/.well-known/api-catalog): RFC 9727 linkset
