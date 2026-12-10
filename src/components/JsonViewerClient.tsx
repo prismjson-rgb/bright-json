@@ -2,6 +2,7 @@
 import { parseJsonSafe, formatJsonPrecisely } from "@/lib/precise-json";
 import { emptyHistory, recordChange, travelHistory } from "@/lib/json-history";
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { OnMount } from "@monaco-editor/react";
 import dynamic from "next/dynamic";
 import {
   ChevronsDownUp, ChevronsUpDown, Copy, Check,
@@ -34,6 +35,7 @@ import MobileHeader from "@/components/app/MobileHeader";
 import { AppButton } from "@/components/app/AppButton";
 import { InfoHelp } from "@/components/app/InfoHelp";
 import { MODES, getModeLayout, type PanelMode } from "@/lib/modes";
+import type { WorkspaceStart } from "@/lib/workspace-start";
 
 const panelLoading = () => (
   <div className="flex items-center justify-center flex-1 min-h-[200px] text-muted-foreground text-sm">
@@ -82,8 +84,9 @@ import CurlMetaBar from "@/components/CurlMetaBar";
 // Re-exported so older imports continue to resolve; canonical source is @/lib/modes.
 export type { PanelMode } from "@/lib/modes";
 
-function getInitialTabs(): TabsState {
+function getInitialTabs(draft?: string): TabsState {
   const tabs = defaultTabs();
+  if (draft !== undefined) tabs[0].json = draft;
   return { tabs, activeId: tabs[0].id };
 }
 
@@ -110,8 +113,15 @@ function readFileAsText(file: File): Promise<string> {
   });
 }
 
-export default function JsonViewerClient() {
-  const [tabsState, setTabsState] = useState<TabsState>(getInitialTabs);
+export default function JsonViewerClient({ draft, selection }: WorkspaceStart) {
+  const [tabsState, setTabsState] = useState<TabsState>(() => getInitialTabs(draft));
+  const initialTabsRef = useRef(tabsState);
+  const initialEditorSelection = useRef(selection);
+  const takeInitialEditorSelection = useCallback(() => {
+    const startupSelection = initialEditorSelection.current;
+    initialEditorSelection.current = undefined;
+    return startupSelection;
+  }, []);
   const [tabsHydrated, setTabsHydrated] = useState(false);
   const [storageReady, setStorageReady] = useState(false);
   const [saveStatus, setSaveStatus] = useState("Restoring tabs…");
@@ -172,15 +182,39 @@ export default function JsonViewerClient() {
   const fixableIssues = issues.filter((i) => i.autoFixable);
   const [activeIssueId, setActiveIssueId] = useState<string | null>(null);
   const [fixPreviewOpen, setFixPreviewOpen] = useState(false);
-  const editorApiRef = useRef<any>(null);
+  const [fixPreviewMounted, setFixPreviewMounted] = useState(false);
+  const openFixPreview = () => {
+    setFixPreviewMounted(true);
+    setFixPreviewOpen(true);
+  };
+  const editorApiRef = useRef<Parameters<OnMount>[0] | null>(null);
+  const pendingEditorJump = useRef<DebugIssue | null>(null);
+  const [hasPendingJump, setHasPendingJump] = useState(false);
 
   const jumpToIssue = useCallback((issue: DebugIssue) => {
     const editor = editorApiRef.current;
-    if (!editor) return;
+    if (!editor) {
+      pendingEditorJump.current = issue;
+      setHasPendingJump(true);
+      return;
+    }
     editor.revealLineInCenter(issue.line);
     editor.setPosition({ lineNumber: issue.line, column: issue.col });
     editor.focus();
   }, []);
+
+  const handleEditorMount = useCallback((editor: Parameters<OnMount>[0]) => {
+    editorApiRef.current = editor;
+    editor.onDidDispose(() => {
+      if (editorApiRef.current === editor) editorApiRef.current = null;
+    });
+    const issue = pendingEditorJump.current;
+    if (issue) {
+      pendingEditorJump.current = null;
+      setHasPendingJump(false);
+      jumpToIssue(issue);
+    }
+  }, [jumpToIssue]);
 
   const handleSelectIssue = useCallback((issue: DebugIssue) => {
     setActiveIssueId(issue.id);
@@ -270,14 +304,23 @@ export default function JsonViewerClient() {
       try { loaded = await loadTabs(); if (!cancelled) setStorageReady(true); }
       catch { if (!cancelled) setSaveStatus("Storage unavailable: export your work before leaving."); }
       if (!cancelled) {
-        if (loaded) { savedTabsRef.current = loaded; setTabsState(loaded); }
+        if (loaded) {
+          const restored = loaded;
+          savedTabsRef.current = restored;
+          setTabsState((current) => {
+            if (draft === undefined && current === initialTabsRef.current) return restored;
+            const tabs = [...restored.tabs];
+            for (const tab of current.tabs) tabs.push({ ...tab, name: getNextTabName(tabs) });
+            return { tabs, activeId: current.activeId };
+          });
+        }
         setTabsHydrated(true);
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [draft]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -315,7 +358,10 @@ export default function JsonViewerClient() {
       void saveTabs(snapshot).then(() => { savedTabsRef.current = snapshot; }).catch(() => setSaveStatus("Not saved: export your work before leaving."));
     };
     const beforeUnload = (event: BeforeUnloadEvent) => {
-      if (tabsHydrated && savedTabsRef.current !== tabsStateRef.current) {
+      const unsaved = tabsHydrated
+        ? savedTabsRef.current !== tabsStateRef.current
+        : draft !== undefined || initialTabsRef.current !== tabsStateRef.current;
+      if (unsaved) {
         event.preventDefault(); event.returnValue = "";
       }
       flush();
@@ -329,7 +375,7 @@ export default function JsonViewerClient() {
       window.removeEventListener("beforeunload", beforeUnload);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [tabsHydrated, storageReady]);
+  }, [draft, tabsHydrated, storageReady]);
 
   // Load from URL hash after storage hydrate so hash wins over restored tabs
   useEffect(() => {
@@ -342,8 +388,8 @@ export default function JsonViewerClient() {
       let cancelled = false;
       void safeDecodeJsonAsync(jsonMatch[1]).then((decoded) => {
         if (!cancelled && decoded) {
-          if (nameParam) {
-            const tab = { id: crypto.randomUUID(), name: nameParam, json: decoded };
+          if (nameParam || draft !== undefined) {
+            const tab = { id: crypto.randomUUID(), name: nameParam || "Shared JSON", json: decoded };
             setTabsState((prev) => ({ tabs: [...prev.tabs, tab], activeId: tab.id }));
             setParserJson(decoded);
           } else {
@@ -831,7 +877,7 @@ export default function JsonViewerClient() {
                         <DropdownMenuItem onClick={handleRepairJson} className="text-xs gap-2">
                           <Wrench className="w-3.5 h-3.5" /> Fix automatically
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setFixPreviewOpen(true)} className="text-xs gap-2">
+                        <DropdownMenuItem onClick={openFixPreview} className="text-xs gap-2">
                           <Eye className="w-3.5 h-3.5" /> Preview changes
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -858,7 +904,7 @@ export default function JsonViewerClient() {
                       <DropdownMenuItem onClick={handleRepairJson} disabled={!hasJson || fixableIssues.length === 0} className="text-xs gap-2">
                         <Wrench className="w-3.5 h-3.5" /> Fix automatically
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setFixPreviewOpen(true)} disabled={!hasJson || fixableIssues.length === 0} className="text-xs gap-2">
+                      <DropdownMenuItem onClick={openFixPreview} disabled={!hasJson || fixableIssues.length === 0} className="text-xs gap-2">
                         <Eye className="w-3.5 h-3.5" /> Preview fixes
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -960,7 +1006,9 @@ export default function JsonViewerClient() {
                   onFocusChange={(focused) => { editorFocusedRef.current = focused; }}
                   issues={issues}
                   onIssueFocus={handleIssueFocusFromEditor}
-                  onEditorMount={(editor) => { editorApiRef.current = editor; }}
+                  onEditorMount={handleEditorMount}
+                  hasPendingJump={hasPendingJump}
+                  takeInitialSelection={takeInitialEditorSelection}
                 />
                 {!hasJson && (
                   <div className="absolute inset-0 z-10 pointer-events-none flex flex-col items-center justify-center p-6 text-center">
@@ -1085,7 +1133,7 @@ export default function JsonViewerClient() {
                   issues={issues}
                   activeIssueId={activeIssueId}
                   onSelectIssue={handleSelectIssue}
-                  onOpenFixPreview={() => setFixPreviewOpen(true)}
+                  onOpenFixPreview={openFixPreview}
                 />
               )}
               {mode === "trim" && <JsonTrimmer parsed={parsed} dark={dark} />}
@@ -1137,13 +1185,13 @@ export default function JsonViewerClient() {
         <SettingsPanel onClose={() => setSettingsOpen(false)} />
       </OverlaySidebar>
 
-      <JsonFixPreview
+      {fixPreviewMounted && <JsonFixPreview
         open={fixPreviewOpen}
         onOpenChange={setFixPreviewOpen}
         json={json}
         issues={issues}
         onApply={applyFixResult}
-      />
+      />}
 
       <DonatePromptModal open={donatePrompt.open} onDismiss={donatePrompt.dismiss} />
 
@@ -1185,7 +1233,7 @@ export default function JsonViewerClient() {
         </div>
       )}
 
-      <footer className="status-bar flex-wrap gap-y-1.5 px-3 sm:px-4">
+      <footer className="status-bar min-h-[52px] flex-wrap gap-y-1.5 px-3 sm:px-4 md:min-h-0">
         <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
           <span role="status">{saveStatus}</span>
           {statusLabel ? (

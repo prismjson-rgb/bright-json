@@ -107,4 +107,18 @@
 .tool-landing-cta-card p { color: var(--learn-muted); font-size: 14px; line-height: 1.7; margin: 0 auto 22px; max-width: 42ch; }
 .tool-landing-cta-card a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 
+.home-guide {
+  --font-inter: system-ui;
+  --font-jetbrains: ui-monospace;
+}
+
+/* Reserve space for the guide and footer without laying out their offscreen content on first paint. */
+.home-guide > .learn-index-inner > section:not(:first-child),
+.tool-landing-guide,
+.tool-landing-faq,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 48rem;
+}
+
 

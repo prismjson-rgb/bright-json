@@ -1,7 +1,7 @@
 ---
 title: String to JSON Converter
-metaTitle: String to JSON Converter | Unescape a JSON String Literal
-metaDescription: Paste an escaped JSON string and convert it back into readable, pretty-printed JSON in your browser. Handles \" and \n escaping automatically.
+metaTitle: "String to JSON Converter – Free Online Unescape Tool"
+metaDescription: "Convert a string to JSON online, free. Paste an escaped JSON string to get readable, pretty-printed JSON. Handles \\\" and \\n escapes automatically."
 summary: Paste an escaped string and get clean, readable JSON back.
 category: Convert
 appHref: /app/?tool=string-to-json
@@ -61,16 +61,19 @@ the converter recovers:
 }
 ```
 
+## Escape vs unescape
+
+Unescaping reads the outer string, resolves sequences such as escaped quotes and backslashes, and parses the recovered JSON. Escaping does the inverse so you can store the document in a single text field. To turn this output back into a quoted string, paste it into [Reverse: JSON to String Converter](/tools/json-to-string/).
+
 ## When to use it
 
 - **Reading logs.** A JSON payload was logged as a string value - paste it here instead of manually unescaping it.
 - **Nested JSON fields.** An API response contains a JSON document as a string inside another JSON object; extract and read it without leaving your browser.
 - **Debugging double-stringified data.** Application code called `JSON.stringify()` an extra time by mistake - recover the original structure to see what actually went wrong.
-- **Working backward from JSON to String output.** Verify that a string produced by the [JSON to String](/tools/json-to-string/) tool round-trips correctly.
+- **Checking a round trip.** Verify that an escaped copy parses back to the same keys, values, and types as the source document.
 
 ## Related tools and articles
 
-- [JSON to String](/tools/json-to-string/) - the reverse direction: escape JSON into a string literal
 - [JSON Converter](/tools/json-converter/) - convert JSON into YAML, XML, TOON, or CSV
 - [AI JSON Cleaner](/tools/ai-json-cleaner/) - extract JSON from messy, mixed text rather than a clean escaped string
 - [Escaping and Special Characters](/learn/escaping-special-chars/) - how JSON escaping works for quotes, backslashes, and control characters

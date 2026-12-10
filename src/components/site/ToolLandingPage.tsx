@@ -7,6 +7,8 @@ import { Eyebrow } from "@/components/site/SitePrimitives";
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { RelatedLinks } from "@/components/site/RelatedLinks";
 import { InlineJsonFormatter } from "@/components/site/InlineJsonFormatter";
+import { PilotConverterWidget } from "@/components/site/PilotConverterWidget";
+import type { PilotConverter } from "@/lib/pilot-converters";
 import type { ToolContent } from "@/lib/tool-content";
 import type { ToolFaq } from "@/lib/tool-faqs";
 
@@ -127,9 +129,10 @@ function ToolPreview({ appHref, title }: { appHref?: string; title: string }) {
 // Main landing page
 // ---------------------------------------------------------------------------
 export function ToolLandingPage({ tool, faqs }: { tool: ToolContent; faqs: ToolFaq[] }) {
-  const appLink = (tool.appHref || "/").replace(/^\/app\//, "/");
+  const pilotSlug = (["csv-to-json", "yaml-to-json", "json-to-typescript"] as string[]).includes(tool.slug) ? tool.slug as PilotConverter : null;
+  const appLink = tool.appHref || "/app/";
   const toolKey = tool.appHref?.match(/tool=([^&]+)/)?.[1] ?? "";
-  const hasLiveWidget = LIVE_WIDGET_TOOLS.has(toolKey);
+  const hasLiveWidget = LIVE_WIDGET_TOOLS.has(toolKey) || !!pilotSlug;
 
   return (
     <SiteLayout activeNav="tools" contentDesign>
@@ -149,11 +152,11 @@ export function ToolLandingPage({ tool, faqs }: { tool: ToolContent; faqs: ToolF
             <p className="learn-hero-description">{tool.summary || tool.metaDescription}</p>
 
             <div className="learn-hero-actions">
-              <Link href={appLink} className="learn-button-primary">
+              {!pilotSlug && <Link href={appLink} prefetch={false} className="learn-button-primary">
                 Open {tool.title}
                 <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/tools/" className="learn-button-outline">
+              </Link>}
+              <Link href="/tools/" prefetch={false} className="learn-button-outline">
                 All tools
               </Link>
             </div>
@@ -167,7 +170,9 @@ export function ToolLandingPage({ tool, faqs }: { tool: ToolContent; faqs: ToolF
             )}
           </div>
 
-          {hasLiveWidget ? (
+          {pilotSlug ? (
+            <PilotConverterWidget slug={pilotSlug} />
+          ) : hasLiveWidget ? (
             <InlineJsonFormatter appHref={tool.appHref ?? "/app/?tool=json-formatter"} title={tool.title} />
           ) : (
             <div className="tool-landing-preview hidden lg:block">
@@ -193,11 +198,11 @@ export function ToolLandingPage({ tool, faqs }: { tool: ToolContent; faqs: ToolF
           </article>
 
           <aside className="learn-article-sidebar">
-            <div className="learn-side-card">
+            {!pilotSlug && <div className="learn-side-card">
               <h2>Start in seconds</h2>
               <p>Private, free, browser-only</p>
-              <Link href={appLink}>Open {tool.title}</Link>
-            </div>
+              <Link href={appLink} prefetch={false}>Open {tool.title}</Link>
+            </div>}
 
             {tool.useCases.length > 0 && (
               <div className="learn-side-card">
@@ -210,7 +215,12 @@ export function ToolLandingPage({ tool, faqs }: { tool: ToolContent; faqs: ToolF
               </div>
             )}
 
-            <RelatedLinks relatedTools={tool.relatedTools} relatedLearn={tool.relatedLearn} variant="dark" />
+            <RelatedLinks
+              relatedTools={tool.relatedTools}
+              relatedLearn={tool.relatedLearn}
+              learnLabel={/^## Learn more\b/m.test(tool.contentMarkdown) ? "Related lessons" : "Learn more"}
+              variant="dark"
+            />
 
             {tool.keywords.length > 0 && (
               <div className="learn-side-card">
@@ -244,7 +254,7 @@ export function ToolLandingPage({ tool, faqs }: { tool: ToolContent; faqs: ToolF
         <FaqAccordion faqs={faqs} />
       </div>
 
-      <div className="learn-article-shell tool-landing-cta">
+      {!pilotSlug && <div className="learn-article-shell tool-landing-cta">
         <div className="tool-landing-cta-card">
           <Eyebrow>Ready to use it?</Eyebrow>
           <h2>
@@ -252,12 +262,12 @@ export function ToolLandingPage({ tool, faqs }: { tool: ToolContent; faqs: ToolF
             <span>free &amp; private.</span>
           </h2>
           <p>No account needed. Your JSON never leaves your browser.</p>
-          <Link href={appLink} className="learn-button-primary">
+          <Link href={appLink} prefetch={false} className="learn-button-primary">
             Launch {tool.title}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-      </div>
+      </div>}
     </SiteLayout>
   );
 }

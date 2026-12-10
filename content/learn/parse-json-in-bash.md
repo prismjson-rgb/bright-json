@@ -11,7 +11,7 @@ publishedAt: "2026-06-25"
 updatedAt: "2026-06-25"
 ---
 
-**Quick answer:** Bash has **no native JSON parser** - don't use `grep`/`sed`/`awk` on JSON, it breaks on nesting and escaping. Use **`jq`**: pipe `curl` output into it to extract fields, populate variables, and loop over arrays. The golden rule is to let jq do the parsing and feed clean values into the shell. For the full jq filter language, see [Querying JSON with jq](/learn/query-json-with-jq/).
+**Quick answer:** Bash has **no native JSON parser** - don't use `grep`/`sed`/`awk` on JSON, it breaks on nesting and escaping. Use **`jq`**: pipe `curl` output into it to extract fields, populate variables, and loop over arrays. The golden rule is to let jq do the parsing and feed clean values into the shell. For the full jq filter language, see [Querying JSON with jq](/learn/query-json-with-jq/); for the same job inside a program rather than a shell, see [parsing JSON in Python](/learn/parse-json-python/).
 
 ## curl into jq
 
@@ -88,3 +88,7 @@ Emit one compact element per line with `jq -c '.array[]'` and `read` each line i
 
 **How do I get a value without the surrounding quotes?**
 Use `jq -r` (raw output), e.g. `jq -r '.name'`. Without `-r`, jq prints JSON-encoded strings that keep their double quotes.
+
+## Continue learning
+
+Explore related topics: [JSON in Go: Marshal, Unmarshal, and Struct Tags](/learn/json-in-go/), [Parsing JSON in JavaScript](/learn/parse-json-javascript/), [JSON in PostgreSQL: json vs jsonb](/learn/json-in-postgres/), [The BOM Error: Unexpected Token at Position 0](/learn/json-bom-error/).

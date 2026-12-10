@@ -8,9 +8,10 @@ keyTerms: []
 relatedTools: [json-mock-generator, json-visual-editor]
 relatedLearn: [objects-arrays-depth, json-schema-basics, json-in-apis]
 publishedAt: "2025-12-05"
+updatedAt: "2026-10-27"
 ---
 
-JSON is flexible enough to represent almost any data structure, but a handful of patterns appear in the vast majority of real-world applications. Recognizing them makes it faster to read unfamiliar JSON and design your own APIs and config files.
+**Quick answer:** Most real-world JSON falls into **six patterns**: a list of uniform objects (REST list endpoints), nested configuration, a key-value lookup map, a polymorphic list with a `type` discriminator, a recursive tree, and a flat event or log record. Recognizing which one you are holding tells you how to iterate it, validate it and index it. Generate sample payloads in any of these shapes with the [JSON Mock Generator](/tools/json-mock-generator/).
 
 ## Pattern 1: List of objects (API responses)
 
@@ -141,6 +142,23 @@ A flat object with a timestamp, event type, and payload. Used in event-driven sy
 }
 ```
 
+## Frequently asked questions
+
+**What is the most common JSON structure in APIs?**
+An array of uniform objects - every element carrying the same keys. Almost every REST list endpoint returns this shape, which is why it maps so cleanly onto tables and list views.
+
+**How do you represent a list of mixed types in JSON?**
+With a discriminator: give every object in the array a `type` field, and switch on it when reading. This is the standard way to model heterogeneous collections such as a feed of different event kinds.
+
+**How do you model a tree in JSON?**
+Recursively. Each node carries its own fields plus a `children` array holding nodes of the same shape. File systems, category hierarchies and comment threads all use this pattern.
+
 ## Try it in JSON Prism
 
 Paste any of these patterns into the [JSON Formatter](/tools/json-formatter/) to explore the structure. Need realistic sample data? The [JSON Mock Generator](/tools/json-mock-generator/) creates JSON that matches any of these patterns so you can test your code without calling a real API.
+
+Two operations come up constantly once you combine these patterns: [merging objects](/learn/merge-json-objects/) when config layers stack, and [flattening nested JSON](/learn/flatten-nested-json/) when a consumer needs it flat.
+
+## Continue learning
+
+Explore related topics: [Sorting JSON Keys Alphabetically](/learn/sort-json-keys/), [JSON Tree View vs Graph View: Which to Use](/learn/tree-vs-graph-view/), [JSONPath - Query JSON Like SQL](/learn/jsonpath/), [Dates in JSON: The Right Way](/learn/json-dates/), [JSON vs TOML for Configuration](/learn/json-vs-toml/).

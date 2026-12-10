@@ -65,7 +65,7 @@ Schema validation proves the payload is *well-formed*, not that it's *genuine*. 
 ## Frequently asked questions
 
 **How do I validate a webhook payload?**
-Confirm it's valid JSON, then check it against a [JSON Schema](/learn/json-schema-basics/) asserting the fields and types you rely on. Inspect captured payloads in the [JSON Validator](/tools/json-validator/) and [Tree View](/tools/json-tree-view/) first.
+Confirm it's valid JSON, then check it against a [JSON Schema](/learn/json-schema-basics/) asserting the fields and types you rely on - the [JSON Schema Validator](/tools/json-schema-validator/) runs that check in the browser. Inspect captured payloads in the [JSON Validator](/tools/json-validator/) and [Tree View](/tools/json-tree-view/) first.
 
 **Is validating JSON the same as verifying a webhook?**
 No. Validation checks the data's shape; verification checks its authenticity via the provider's signature. Do both - signature first, then schema.

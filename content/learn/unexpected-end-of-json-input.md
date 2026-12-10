@@ -2,6 +2,8 @@
 title: "Unexpected End of JSON Input"
 metaTitle: "Fix: Unexpected End of JSON Input Error"
 metaDescription: "\"Unexpected end of JSON input\" means the parser ran out of data. Learn the common causes - empty responses, truncation, unclosed brackets - and how to fix each."
+searchTitle: "\"Unexpected End of JSON Input\": Meaning and How to Fix"
+searchDescription: "\"Unexpected end of JSON input\" means the parser ran out of data. Common causes: empty response, truncated JSON, unclosed brackets. Fix each one."
 level: practical
 order: 28
 keyTerms: [unexpected end of json input, empty response, truncated json, json.parse, 204 no content]
@@ -12,6 +14,20 @@ updatedAt: "2026-06-25"
 ---
 
 **Quick answer:** `Unexpected end of JSON input` means `JSON.parse()` reached the end of the string before the value was complete - the data was **empty or cut off**. It's different from "unexpected token": there the parser found a *wrong* character; here it found *no more* characters. The fix is to make sure you're parsing a complete, non-empty body. To confirm where a document stops short, paste it into the [JSON Debugger](/tools/json-debugger/), which shows the last valid position.
+
+## Message variants by parser
+
+These messages can vary by runtime version and exact input. For an incomplete object like `{"items": [1, 2`:
+
+| Parser | Message |
+| --- | --- |
+| Chrome / V8, older versions | `Unexpected end of JSON input` |
+| Chrome 158 / V8 | `Expected ',' or ']' after array element in JSON at position 15 (line 1 column 16)` |
+| Node.js 22 | `Expected ',' or ']' after array element in JSON at position 15 (line 1 column 16)` |
+| Firefox 155 | `JSON.parse: end of data when ',' or ']' was expected at line 1 column 16 of the JSON data` |
+| Python | `JSONDecodeError: Expecting ',' delimiter: line 1 column 16 (char 15)` |
+
+The example box above opens this incomplete input in the JSON Debugger.
 
 ## What the error really means
 
@@ -61,3 +77,7 @@ Read the body as text first and only parse it if it's non-empty: `text ? JSON.pa
 
 **Can I recover truncated JSON?**
 Sometimes. If the cut-off is near the end you can auto-close the open brackets to salvage most of the data, but a re-fetch of the complete response is more reliable when possible.
+
+## Continue learning
+
+Explore related topics: [Parsing JSON in JavaScript](/learn/parse-json-javascript/).

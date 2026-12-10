@@ -2,6 +2,8 @@
 title: "JSON5 vs JSONC: Comments in JSON"
 metaTitle: "JSON5 vs JSONC: Which to Use for Config"
 metaDescription: "Plain JSON forbids comments and trailing commas. JSONC and JSON5 relax the rules differently. Learn what each allows and which to pick for config files."
+searchTitle: "JSON vs JSONC vs JSON5: Differences and When to Use"
+searchDescription: "JSON vs JSONC vs JSON5: see what each allows (comments, trailing commas, unquoted keys) with side-by-side examples and when to use each one."
 level: intermediate
 order: 39
 keyTerms: [json5, jsonc, json comments, trailing commas, config files]
@@ -11,7 +13,7 @@ publishedAt: "2026-06-25"
 updatedAt: "2026-06-25"
 ---
 
-**Quick answer:** Plain JSON has no comments and no trailing commas. **JSONC** is "JSON with Comments" - it adds `//` and `/* */` comments (and tolerates trailing commas), popularized by VS Code. **JSON5** is a larger superset that also allows unquoted keys, single quotes, and more relaxed numbers. Use **JSONC** for config in tools that already accept it; use **JSON5** when you want fully human-friendly config and control the parser. Strip either back to strict JSON with the [JSON Trimmer](/tools/json-trimmer/).
+**Quick answer:** Plain JSON has no comments and no trailing commas. **JSONC** is "JSON with Comments" - it adds `//` and `/* */` comments (and tolerates trailing commas), popularized by VS Code. **JSON5** is a larger superset that also allows unquoted keys, single quotes, and more relaxed numbers. Use **JSONC** for config in tools that already accept it; use **JSON5** when you want fully human-friendly config and control the parser. Strip either back to strict JSON with the [JSON Trimmer](/tools/json-trimmer/). When the payload must stay strict JSON and the annotations cannot live in the file at all, keep them alongside it in [JSON Notes](/tools/json-notes/).
 
 ## Why plain JSON has neither
 
@@ -83,3 +85,7 @@ Use JSONC if your tool already supports it (e.g. VS Code, `tsconfig.json`) - it'
 
 **How do I convert JSON5 or JSONC to plain JSON?**
 Remove the comments and trailing commas and quote any bare keys - or paste it into the [JSON Trimmer](/tools/json-trimmer/), which outputs strict JSON in one step.
+
+## Continue learning
+
+Explore related topics: [JSON vs TOML for Configuration](/learn/json-vs-toml/).

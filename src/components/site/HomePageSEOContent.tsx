@@ -1,4 +1,4 @@
-import Link from "next/link";
+/* eslint-disable @next/next/no-html-link-for-pages -- The server-rendered guide uses document navigation without router hydration. */
 import {
   ArrowRight,
   Braces,
@@ -72,8 +72,8 @@ export function HomePageSEOContent() {
               Paste once, then move between tools without opening another tab.
             </p>
             <div className="learn-hero-actions">
-              <Link href="/" className="learn-button-primary">Open the workspace <ArrowRight size={14} aria-hidden /></Link>
-              <Link href="/learn/" className="learn-button-outline">Learn JSON</Link>
+              <a href="/app/" className="learn-button-primary">Open the workspace <ArrowRight size={14} aria-hidden /></a>
+              <a href="/learn/" className="learn-button-outline">Learn JSON</a>
             </div>
           </div>
           <div className="learn-diagnostic home-guide-trust">
@@ -91,30 +91,30 @@ export function HomePageSEOContent() {
           <div className="learn-path-grid home-guide-workflows">
             {CORE_WORKFLOWS.map((workflow, index) => {
               const Icon = workflow.icon;
-              return <Link key={workflow.href} href={workflow.href}>
+              return <a key={workflow.href} href={workflow.href}>
                 <span className="home-guide-card-meta"><span>0{index + 1} / JSON tools</span><Icon size={16} aria-hidden /></span>
                 <strong>{workflow.title}</strong>
                 <small>{workflow.body}</small>
                 <ArrowRight className="home-guide-card-arrow" size={16} aria-hidden />
-              </Link>;
+              </a>;
             })}
           </div>
         </section>
 
         <section className="learn-lessons" aria-labelledby="home-tools">
-          <div className="home-guide-section-heading"><div><p className="learn-eyebrow">The complete toolkit</p><h2 id="home-tools">{tools.length} tools. One familiar workspace.</h2></div><Link href="/tools/">Browse tool pages <ArrowRight size={14} aria-hidden /></Link></div>
+          <div className="home-guide-section-heading"><div><p className="learn-eyebrow">The complete toolkit</p><h2 id="home-tools">{tools.length} tools. One familiar workspace.</h2></div><a href="/tools/">Browse tool pages <ArrowRight size={14} aria-hidden /></a></div>
           <ToolDirectory tools={tools} />
         </section>
 
         <section className="learn-lessons" aria-labelledby="home-learn">
-          <div className="home-guide-section-heading"><div><p className="learn-eyebrow">Learn by doing</p><h2 id="home-learn">From your first object to production JSON.</h2></div><Link href="/learn/">All {tutorials.length} lessons <ArrowRight size={14} aria-hidden /></Link></div>
+          <div className="home-guide-section-heading"><div><p className="learn-eyebrow">Learn by doing</p><h2 id="home-learn">From your first object to production JSON.</h2></div><a href="/learn/">All {tutorials.length} lessons <ArrowRight size={14} aria-hidden /></a></div>
           <div className="learn-path-grid home-guide-workflows">
-            {tutorials.slice(0, 6).map((lesson, index) => <Link href={`/learn/${lesson.id}/`} key={lesson.id}>
+            {tutorials.slice(0, 6).map((lesson, index) => <a href={`/learn/${lesson.id}/`} key={lesson.id}>
               <span>Lesson {String(index + 1).padStart(2, "0")}</span>
               <strong>{lesson.title}</strong>
               <small>{lesson.metaDescription || lesson.excerpt}</small>
               <ArrowRight className="home-guide-card-arrow" size={16} aria-hidden />
-            </Link>)}
+            </a>)}
           </div>
         </section>
 
@@ -124,7 +124,7 @@ export function HomePageSEOContent() {
         </section>
 
         <div className="learn-quick-answer home-guide-privacy"><p className="learn-eyebrow">Privacy by design</p><p>Every operation runs locally in your browser. No JSON is uploaded or stored by default. Short links are strictly opt-in and expire after 30 days.</p></div>
-        <footer className="home-guide-footer"><Link href="/" className="home-guide-brand">JSON Prism</Link><nav aria-label="Site links"><Link href="/tools/">Tools</Link><Link href="/learn/">Learn JSON</Link><Link href="/about/">About</Link><Link href="/privacy/">Privacy</Link><Link href="/terms/">Terms</Link></nav><p>© {new Date().getFullYear()} JSON Prism</p></footer>
+        <footer className="home-guide-footer"><a href="/" className="home-guide-brand">JSON Prism</a><nav aria-label="Site links"><a href="/tools/">Tools</a><a href="/learn/">Learn JSON</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><p>© {new Date().getFullYear()} JSON Prism</p></footer>
       </div>
     </div>
   );

@@ -17,7 +17,7 @@ updatedAt: "2026-06-25"
 
 ## How positions are counted
 
-Position 0 is the first character. Every character counts the same - letters, braces, quotes, spaces, and newlines all advance the index by one. There is no special handling for indentation or line breaks; a `\n` is one position like any other.
+Position 0 is the first character. Every character counts the same - letters, braces, quotes, spaces, and newlines all advance the index by one. There is no special handling for indentation or line breaks; a `\n` is one position like any other. That includes characters you cannot see: a leading [byte order mark](/learn/json-bom-error/) occupies position 0 and pushes everything else along by one.
 
 ```json
 {"a":1 "b":2}
@@ -70,3 +70,7 @@ The reported position is where the parser stopped, not always where the mistake 
 
 **How do I turn a position into a line and column?**
 Slice the text up to the position and count the newlines for the line number; the column is the offset since the last newline. Tools like the JSON Debugger do this for you.
+
+## Continue learning
+
+Explore related topics: [Parsing JSON in Bash with jq](/learn/parse-json-in-bash/).

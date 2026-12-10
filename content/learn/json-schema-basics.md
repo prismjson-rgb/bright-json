@@ -8,9 +8,10 @@ keyTerms: []
 relatedTools: [json-schema-validator, json-validator, json-best-practices-checker]
 relatedLearn: [validate-llm-json-schema, common-patterns, valid-vs-invalid]
 publishedAt: "2025-12-10"
+updatedAt: "2026-10-27"
 ---
 
-JSON Schema is a vocabulary for annotating and validating JSON documents. It lets you define the exact structure your JSON must follow - which properties are required, what types they must be, what values are valid - and then automatically validate data against those rules. Think of it as a type system for JSON that works across every programming language.
+**Quick answer:** JSON Schema is a **vocabulary for describing and validating JSON structure** - which properties are required, what type each must be, and what values are allowed. It works as a type system for JSON across every language, so you can reject bad API requests before processing them, catch response drift in tests, and generate both documentation and TypeScript types from one source of truth. Validate a document against a schema with the [JSON Schema Validator](/tools/json-schema-validator/).
 
 ## Why use JSON Schema?
 
@@ -103,6 +104,21 @@ if (!valid) {
 - Java: `json-schema-validator` (Everit or networknt)
 - PHP: `justinrainbow/json-schema`
 
+## Frequently asked questions
+
+**What is JSON Schema used for?**
+Describing the shape JSON must have, and validating documents against that description - which properties are required, what type each must be, and which values are allowed. It lets you reject malformed data at the boundary instead of discovering it deep in your code.
+
+**Is JSON Schema part of the JSON specification?**
+No. JSON Schema is a separate specification with its own version history, published as numbered drafts. A document can be perfectly valid JSON and still violate your schema.
+
+**How do I make a field required in JSON Schema?**
+List its name in the `required` array on the enclosing object, not on the property itself. Note that being required only means the key must be present - allowing or forbidding `null` is a separate rule about its type.
+
 ## Try it in JSON Prism
 
-The [JSON Best Practices Checker](/tools/json-best-practices-checker/) analyzes your JSON for structural problems without requiring you to write a schema. For a visual breakdown of your JSON's structure - types, depths, key frequency - use the [JSON Structure Analyzer](/tools/json-structure-analyzer/).
+Paste a document and a schema side by side in the [JSON Schema Validator](/tools/json-schema-validator/) to see exactly which keyword failed and where. The [JSON Best Practices Checker](/tools/json-best-practices-checker/) analyzes your JSON for structural problems without requiring you to write a schema at all. For a visual breakdown of your JSON's structure - types, depths, key frequency - use the [JSON Structure Analyzer](/tools/json-structure-analyzer/).
+
+## Continue learning
+
+Explore related topics: [JSON in Go: Marshal, Unmarshal, and Struct Tags](/learn/json-in-go/), [Sorting JSON Keys Alphabetically](/learn/sort-json-keys/), [JSON in PostgreSQL: json vs jsonb](/learn/json-in-postgres/), [JSON Tree View vs Graph View: Which to Use](/learn/tree-vs-graph-view/), [How to Validate Webhook JSON Payloads](/learn/validate-webhook-payloads/), [Dates in JSON: The Right Way](/learn/json-dates/), [JSON vs Protocol Buffers (Protobuf)](/learn/json-vs-protobuf/), [Duplicate Keys in JSON: What Happens](/learn/json-duplicate-keys/).

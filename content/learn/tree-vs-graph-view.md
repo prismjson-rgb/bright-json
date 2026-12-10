@@ -76,3 +76,7 @@ Graph views are primarily for exploration. For structured editing without touchi
 
 **Which view handles large JSON best?**
 A tree view with virtualization handles large *flat* documents better; a graph handles *deeply nested* documents better. For the largest files, summarize with the [Structure Analyzer](/tools/json-structure-analyzer/) first.
+
+## Continue learning
+
+Explore related topics: [JSONPath - Query JSON Like SQL](/learn/jsonpath/).

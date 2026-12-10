@@ -79,3 +79,7 @@ JSON has no date type. `stringify` calls the date's `toJSON()` to emit an ISO st
 
 **Why are some properties missing after stringify?**
 `undefined`, functions, and symbols are dropped from objects during serialization (and turned into `null` inside arrays), because JSON can't represent them.
+
+## Continue learning
+
+Explore related topics: [JSON in Go: Marshal, Unmarshal, and Struct Tags](/learn/json-in-go/), [Sorting JSON Keys Alphabetically](/learn/sort-json-keys/), [JSON in PostgreSQL: json vs jsonb](/learn/json-in-postgres/), [Parsing JSON in Bash with jq](/learn/parse-json-in-bash/), [Parsing JSON in Python](/learn/parse-json-python/), [JSONPath - Query JSON Like SQL](/learn/jsonpath/), [Merging JSON Objects: Shallow vs Deep](/learn/merge-json-objects/), [Duplicate Keys in JSON: What Happens](/learn/json-duplicate-keys/).

@@ -83,3 +83,7 @@ When unmarshaling into `interface{}`, Go represents all JSON numbers as `float64
 
 **How do I parse JSON without a struct in Go?**
 Unmarshal into `map[string]interface{}` or `interface{}` for arbitrary shapes. You then type-assert values as you read them. Defining a struct is preferable when the shape is known.
+
+## Continue learning
+
+Explore related topics: [Parsing JSON in JavaScript](/learn/parse-json-javascript/), [Parsing JSON in Bash with jq](/learn/parse-json-in-bash/), [Parsing JSON in Python](/learn/parse-json-python/), [Dates in JSON: The Right Way](/learn/json-dates/).

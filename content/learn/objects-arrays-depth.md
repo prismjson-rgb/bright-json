@@ -7,9 +7,10 @@ keyTerms: []
 relatedTools: [json-tree-view, json-structure-analyzer]
 relatedLearn: [common-patterns, flatten-nested-json, performance-large-files]
 publishedAt: "2025-12-02"
+updatedAt: "2026-10-27"
 ---
 
-Objects group related data under named keys. Arrays hold ordered lists. The real power of JSON comes from combining them - objects inside arrays, arrays inside objects, objects inside objects. There is no hard limit to nesting depth, but readability and performance degrade after 3–4 levels.
+**Quick answer:** Use an **object** `{}` when your data has named fields, and an **array** `[]` when it is an ordered list. JSON's expressive power comes from combining the two - objects inside arrays, arrays inside objects, to any depth. The spec sets no nesting limit, but readability and parser performance degrade past **3-4 levels**, and deeply nested payloads are harder to query and validate. Measure the real depth and shape of a document with the [JSON Structure Analyzer](/tools/json-structure-analyzer/).
 
 ## Objects: named properties
 
@@ -113,6 +114,21 @@ const data = JSON.parse(jsonString);
 const firstDept = data.company.departments[0].name; // "Engineering"
 ```
 
+## Frequently asked questions
+
+**What is the difference between a JSON object and a JSON array?**
+An object `{}` holds named key-value pairs and is treated as unordered. An array `[]` holds an ordered sequence addressed by numeric index. Use an object for named fields, an array for a list of things.
+
+**How deeply can JSON be nested?**
+The specification sets no limit, but parsers do - many cap recursion depth deliberately, to prevent a malicious document from overflowing the stack. Keep to 3-4 levels for anything humans read or maintain.
+
+**Are JSON object keys ordered?**
+The spec says objects are unordered, so you must not rely on key order for correctness. In practice most parsers preserve the order they read, but that is an implementation detail, not a guarantee.
+
 ## Try it in JSON Prism
 
-Complex nested JSON is much easier to explore visually. Open it in the [JSON Tree View](/tools/json-tree-view/) to collapse and expand branches, or use the [JSON Visual Editor](/tools/json-visual-editor/) to modify nested values without touching raw text.
+Complex nested JSON is much easier to explore visually. Open it in the [JSON Tree View](/tools/json-tree-view/) to collapse and expand branches, or use the [JSON Visual Editor](/tools/json-visual-editor/) to modify nested values without touching raw text. When the nesting is wide rather than deep - records that reference each other - the [JSON Flow View](/tools/json-flow-view/) lays it out as a graph instead; [tree vs graph view](/learn/tree-vs-graph-view/) explains which one suits which shape.
+
+## Continue learning
+
+Explore related topics: [JSONPath - Query JSON Like SQL](/learn/jsonpath/), [Merging JSON Objects: Shallow vs Deep](/learn/merge-json-objects/).

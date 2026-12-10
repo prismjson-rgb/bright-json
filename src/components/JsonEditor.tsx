@@ -1,18 +1,27 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
-
-const Editor = dynamic(() => import("@monaco-editor/react"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex items-center justify-center h-full text-muted-foreground font-mono text-sm">
-      Loading editor…
-    </div>
-  ),
-});
-
+import type { OnMount } from "@monaco-editor/react";
 import type { EditorSettings } from "@/lib/settings";
 import type { DebugIssue } from "@/lib/json-debug";
+import type { WorkspaceStart } from "@/lib/workspace-start";
+
+const Editor = dynamic(() => import("@monaco-editor/react"), { ssr: false });
+type MountedEditor = Parameters<OnMount>[0];
+type Monaco = Parameters<OnMount>[1];
+
+function setDiagnosticMarkers(editor: MountedEditor, monaco: Monaco, issues: DebugIssue[]) {
+  const model = editor.getModel();
+  if (!model) return;
+  monaco.editor.setModelMarkers(model, "json-debug", issues.map((issue) => ({
+    severity: issue.severity === "error" ? monaco.MarkerSeverity.Error : monaco.MarkerSeverity.Warning,
+    message: `${issue.title}\n${issue.message}`,
+    startLineNumber: issue.line,
+    startColumn: issue.col,
+    endLineNumber: issue.line,
+    endColumn: issue.col + issue.length,
+  })));
+}
 
 interface JsonEditorProps {
   value: string;
@@ -26,11 +35,14 @@ interface JsonEditorProps {
   /** Fires when the user clicks directly on a marked (issue) token in the editor. */
   onIssueFocus?: (issue: DebugIssue) => void;
   /** Hands the mounted Monaco editor instance up so the parent can reveal/jump to lines. */
-  onEditorMount?: (editor: any) => void;
+  onEditorMount?: (editor: MountedEditor) => void;
+  hasPendingJump?: boolean;
+  takeInitialSelection?: () => WorkspaceStart["selection"];
 }
 
-export default function JsonEditor({ value, onChange, error, dark, editorSettings, onFocusChange, issues, onIssueFocus, onEditorMount }: JsonEditorProps) {
-  const editorRef = useRef<any>(null);
+export default function JsonEditor({ value, onChange, error, dark, editorSettings, onFocusChange, issues, onIssueFocus, onEditorMount, hasPendingJump, takeInitialSelection }: JsonEditorProps) {
+  const editorRef = useRef<{ editor: MountedEditor; monaco: Monaco } | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const onFocusChangeRef = useRef(onFocusChange);
   useEffect(() => { onFocusChangeRef.current = onFocusChange; }, [onFocusChange]);
   const issuesRef = useRef<DebugIssue[]>(issues ?? []);
@@ -38,25 +50,17 @@ export default function JsonEditor({ value, onChange, error, dark, editorSetting
   const onIssueFocusRef = useRef(onIssueFocus);
   useEffect(() => { onIssueFocusRef.current = onIssueFocus; }, [onIssueFocus]);
 
-  // Defer mounting Monaco (a heavy chunk + init) off the critical path. We paint
-  // a lightweight text placeholder first so first paint / LCP isn't blocked, then
-  // load the real editor when the browser is idle or the user interacts with it.
-  const [ready, setReady] = useState(false);
+  const [requested, setRequested] = useState(false);
+  const [mounted, setMounted] = useState(false);
   useEffect(() => {
-    if (ready) return;
-    const trigger = () => setReady(true);
-    const w = window as any;
-    if (typeof w.requestIdleCallback === "function") {
-      const id = w.requestIdleCallback(trigger, { timeout: 2000 });
-      return () => w.cancelIdleCallback?.(id);
-    }
-    const id = window.setTimeout(trigger, 1200);
-    return () => clearTimeout(id);
-  }, [ready]);
+    const selection = takeInitialSelection?.();
+    if (!selection || !textareaRef.current) return;
+    textareaRef.current.focus({ preventScroll: true });
+    textareaRef.current.setSelectionRange(selection.start, selection.end);
+  }, [takeInitialSelection]);
 
-  const handleMount = useCallback((editor: any, _monaco: any) => {
-    editorRef.current = editor;
-    // Do not steal focus when the deferred editor mounts.
+  const handleMount = useCallback<OnMount>((editor, monaco) => {
+    editorRef.current = { editor, monaco };
 
     // Editor owns Cmd+F while it has focus (Monaco's native find/replace widget).
     // The app-level search (right-side tree view) only takes over Cmd+F when
@@ -66,7 +70,7 @@ export default function JsonEditor({ value, onChange, error, dark, editorSetting
 
     // Clicking directly on a marked (squiggly-underlined) token focuses the
     // matching issue in the JSON Debugger panel, if one is open.
-    editor.onMouseDown((e: any) => {
+    editor.onMouseDown((e) => {
       const pos = e.target?.position;
       if (!pos) return;
       const hit = issuesRef.current.find(
@@ -75,29 +79,24 @@ export default function JsonEditor({ value, onChange, error, dark, editorSetting
       if (hit) onIssueFocusRef.current?.(hit);
     });
 
+    setDiagnosticMarkers(editor, monaco, issuesRef.current);
+    const textarea = textareaRef.current;
+    const model = editor.getModel();
+    if (textarea && textarea === document.activeElement && model) {
+      const start = model.getPositionAt(textarea.selectionStart);
+      const end = model.getPositionAt(textarea.selectionEnd);
+      editor.setSelection(new monaco.Range(start.lineNumber, start.column, end.lineNumber, end.column));
+      editor.focus();
+    }
+    setMounted(true);
     onEditorMount?.(editor);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [onEditorMount]);
 
   // analyzeJson() is the single diagnostic authority: every squiggle in the
   // editor comes from the same issue list the JSON Debugger panel renders.
   useEffect(() => {
-    const editor = editorRef.current;
-    if (!editor) return;
-    const model = editor.getModel();
-    if (!model) return;
-    const monaco = (window as any).monaco;
-    if (!monaco) return;
-
-    const markers = (issues ?? []).map((issue) => ({
-      severity: issue.severity === "error" ? monaco.MarkerSeverity.Error : monaco.MarkerSeverity.Warning,
-      message: `${issue.title}\n${issue.message}`,
-      startLineNumber: issue.line,
-      startColumn: issue.col,
-      endLineNumber: issue.line,
-      endColumn: issue.col + issue.length,
-    }));
-    monaco.editor.setModelMarkers(model, "json-debug", markers);
+    const instance = editorRef.current;
+    if (instance) setDiagnosticMarkers(instance.editor, instance.monaco, issues ?? []);
   }, [issues]);
 
   const opts = editorSettings ?? {
@@ -112,30 +111,25 @@ export default function JsonEditor({ value, onChange, error, dark, editorSetting
     bracketPairColorization: true,
   };
 
-  if (!ready) {
-    return (
-      <div className="h-full w-full relative">
-        <pre
-          role="textbox"
-          tabIndex={0}
-          aria-label="JSON editor (loading)"
-          onPointerDown={() => setReady(true)}
-          onFocus={() => setReady(true)}
-          className="h-full w-full overflow-auto px-4 pt-3 font-mono text-[13px] leading-5 text-foreground/90 whitespace-pre-wrap break-words cursor-text outline-none m-0"
-        >
-          {value}
-        </pre>
-        {error && (
-          <div className="absolute bottom-0 left-0 right-0 bg-error/90 text-white text-xs px-3 py-1.5 font-mono truncate animate-slide-up">
-            ⚠ {error}
-          </div>
-        )}
-      </div>
-    );
-  }
-
   return (
     <div className="h-full w-full relative">
+      {!mounted && (
+        <textarea
+          ref={textareaRef}
+          aria-label="JSON editor"
+          spellCheck={false}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          onFocus={() => {
+            setRequested(true);
+            onFocusChange?.(true);
+          }}
+          onBlur={() => onFocusChange?.(false)}
+          className="h-full w-full resize-none bg-transparent px-4 pt-3 font-mono text-[13px] leading-5 text-foreground/90 outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary"
+        />
+      )}
+      {(requested || hasPendingJump || mounted) && (
+        <div className={`absolute inset-0 ${mounted ? "" : "pointer-events-none opacity-0"}`}>
       <Editor
         height="100%"
         language="json"
@@ -159,6 +153,8 @@ export default function JsonEditor({ value, onChange, error, dark, editorSetting
           tabSize: opts.tabSize,
         }}
       />
+        </div>
+      )}
       {error && (
         <div className="absolute bottom-0 left-0 right-0 bg-error/90 text-white text-xs px-3 py-1.5 font-mono truncate animate-slide-up">
           ⚠ {error}

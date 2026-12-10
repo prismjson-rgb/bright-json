@@ -71,3 +71,7 @@ Use an ISO 8601 string for readable, public-facing data. Epoch numbers are compa
 
 **How do I handle time zones in JSON dates?**
 Store UTC with a `Z` suffix and convert in the UI, or include the offset (`+02:00`) when the local time matters. Never store a local time with no offset.
+
+## Continue learning
+
+Explore related topics: [JSON in PostgreSQL: json vs jsonb](/learn/json-in-postgres/), [Parsing JSON in Python](/learn/parse-json-python/).

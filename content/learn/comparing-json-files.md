@@ -11,7 +11,7 @@ publishedAt: "2026-06-16"
 updatedAt: "2026-06-16"
 ---
 
-**Quick answer:** To compare two JSON files reliably, use a **structural diff** that matches data by key and path rather than a line-by-line text diff. A structural diff ignores formatting and key order, so it reports only real changes - added keys, removed keys, and changed values. Paste both documents into the [JSON Diff Viewer](/tools/json-diff-viewer/) to see the differences color-coded side by side.
+**Quick answer:** To compare two JSON files reliably, use a **structural diff** that matches data by key and path rather than a line-by-line text diff. A structural diff ignores formatting and key order, so it reports only real changes - added keys, removed keys, and changed values. If you are stuck with a line-based diff tool, [sorting keys](/learn/sort-json-keys/) on both sides first gets you most of the way there. Paste both documents into the [JSON Diff Viewer](/tools/json-diff-viewer/) to see the differences color-coded side by side.
 
 ## Why a text diff isn't enough
 
@@ -78,3 +78,7 @@ Yes. Save the baseline response, paste it on one side and the new response on th
 
 **Does key order matter when comparing JSON?**
 No. JSON objects are unordered, so a structural diff treats reordered keys as identical. Only added, removed, or changed values count as differences.
+
+## Continue learning
+
+Explore related topics: [Merging JSON Objects: Shallow vs Deep](/learn/merge-json-objects/), [Duplicate Keys in JSON: What Happens](/learn/json-duplicate-keys/).

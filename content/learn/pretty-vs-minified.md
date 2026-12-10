@@ -7,10 +7,10 @@ keyTerms: []
 relatedTools: [json-formatter, json-trimmer]
 relatedLearn: [minify-json, parse-stringify]
 publishedAt: "2025-12-03"
-updatedAt: "2026-09-15"
+updatedAt: "2026-10-27"
 ---
 
-Pretty-printed JSON uses indentation and newlines for human readability. Minified JSON removes all unnecessary whitespace to reduce file size. The data is identical - only the formatting differs. Knowing when to use each form is a practical skill for any developer working with APIs or config files.
+**Quick answer:** Pretty-printed JSON adds indentation and newlines for humans; minified JSON strips every optional byte of whitespace. **The data is identical** - only the formatting differs, and both parse to exactly the same value. Use minified for anything crossing a network or sitting in storage, and pretty-printed for config files, committed fixtures and debugging. Whitespace is typically **10-30%** of an unminified payload before gzip. Switch a document between the two with the [JSON Formatter](/tools/json-formatter/).
 
 ## What is pretty-printed JSON?
 
@@ -88,6 +88,21 @@ const pretty = JSON.stringify(JSON.parse(jsonString), null, 2);
 
 Or use a tool - no code required.
 
+## Frequently asked questions
+
+**Does minifying JSON change the data?**
+No. Whitespace between tokens carries no meaning in JSON, so a pretty-printed and a minified document parse to exactly the same value.
+
+**Should I minify JSON in production?**
+Minify anything crossing a network or sitting in storage, and keep pretty-printed files for configuration, committed fixtures and anything a human will diff or review.
+
+**How much smaller is minified JSON?**
+Whitespace is typically 10-30% of a pretty-printed document, so that is roughly what you save. Over a gzipped connection the gap narrows a lot, because indentation compresses extremely well.
+
 ## Try it in JSON Prism
 
 The [JSON Formatter](/tools/json-formatter/) converts between pretty and minified with one click. To strip comments, extra whitespace, or redundant keys before minifying, run it through the [JSON Trimmer](/tools/json-trimmer/) first.
+
+## Continue learning
+
+Explore related topics: [Sorting JSON Keys Alphabetically](/learn/sort-json-keys/).

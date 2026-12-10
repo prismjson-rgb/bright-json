@@ -2,6 +2,8 @@
 title: "The BOM Error: Unexpected Token at Position 0"
 metaTitle: "Fix JSON BOM Error (Invisible ﻿ at Position 0)"
 metaDescription: "An invisible byte-order mark at the start of a file causes \"Unexpected token ﻿ in JSON at position 0\". Learn how to detect and strip the BOM."
+searchTitle: "JSON BOM Error: Fix the Invisible Character at Position 0"
+searchDescription: "A hidden byte-order mark (BOM) at the start of a JSON file causes \"Unexpected token in JSON at position 0\". Detect and strip it in JS, Python, Bash."
 level: practical
 order: 32
 keyTerms: [byte order mark, bom, feff, json parse error, utf-8]
@@ -12,6 +14,20 @@ updatedAt: "2026-06-25"
 ---
 
 **Quick answer:** A **byte-order mark (BOM)** is three invisible bytes (`EF BB BF`, the character `U+FEFF`) that some editors prepend to UTF-8 files. JSON forbids it, so a BOM at the start of a file causes `Unexpected token ﻿ in JSON at position 0` even though the file *looks* perfect. The fix is to strip the BOM before parsing, or save the file as "UTF-8 without BOM."
+
+## Message variants by parser
+
+For a JavaScript string beginning with U+FEFF, messages differ by runtime version:
+
+| Parser | Message |
+| --- | --- |
+| Chrome / V8, older versions | `Unexpected token ﻿ in JSON at position 0` |
+| Chrome 158 / V8 | `Unexpected token '﻿', "﻿{"ok": true}" is not valid JSON` |
+| Node.js 22 | `Unexpected token '﻿', "﻿{"ok": true}" is not valid JSON` |
+| Firefox | `JSON.parse: unexpected character at line 1 column 1 of the JSON data` |
+| Python | `JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)` |
+
+The example box above contains the invisible character and opens it in the JSON Debugger.
 
 ## Why the file looks fine but won't parse
 
@@ -78,3 +94,7 @@ Because the actual first character is the invisible BOM, not the `{` you see. Th
 
 **How do I stop my editor from adding a BOM?**
 Save files as UTF-8 *without* BOM. VS Code, Notepad++, and most editors offer this as an explicit encoding option in the save dialog or status bar.
+
+## Continue learning
+
+Explore related topics: [Parsing JSON in Bash with jq](/learn/parse-json-in-bash/), [Parsing JSON in Python](/learn/parse-json-python/).

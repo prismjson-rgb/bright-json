@@ -8,9 +8,10 @@ keyTerms: []
 relatedTools: [json-tree-view, json-visual-editor]
 relatedLearn: [query-json-with-jq, objects-arrays-depth]
 publishedAt: "2025-12-10"
+updatedAt: "2026-10-27"
 ---
 
-JSONPath is a query language for extracting values from JSON documents, much like XPath does for XML or CSS selectors do for HTML. It is standardized as RFC 9535 (2024). Use it to pull specific values from deeply nested structures without writing custom traversal code.
+**Quick answer:** JSONPath is a query language for pulling values out of JSON, the way XPath does for XML, standardized as **RFC 9535** in 2024. `$` is the root, `.key` selects a child, `..key` searches recursively at any depth, `[n]` indexes an array, `[*]` takes every element, and `[?(@.field > 5)]` filters. It replaces hand-written traversal code for deeply nested documents. Explore a document's paths visually in the [JSON Tree View](/tools/json-tree-view/).
 
 ## Basic syntax
 
@@ -96,6 +97,21 @@ matches = [m.value for m in expr.find(data)]
 - **vs. jq** - jq is more powerful but requires a separate tool; JSONPath runs inside your app
 - **vs. XPath** - same concept, but for JSON instead of XML
 
+## Frequently asked questions
+
+**What is JSONPath?**
+A query language for selecting values inside a JSON document, standardized as RFC 9535 in 2024. It plays the same role for JSON that XPath plays for XML.
+
+**How do I select every item in an array with JSONPath?**
+Use the wildcard `[*]` - for example `$.users[*].name` returns the `name` of every element of `users`. Use `..` instead when you do not know how deep the key sits.
+
+**Is JSONPath the same as jq?**
+No. JSONPath is a path-expression standard for selecting values. [jq](/learn/query-json-with-jq/) is a complete language that can also transform, filter, aggregate and reformat - a superset of what JSONPath does, with its own syntax.
+
 ## Try it in JSON Prism
 
 The [JSON Tree View](/tools/json-tree-view/) lets you click into any node to see its path, making it easy to discover the JSONPath expression for any value without writing queries by hand.
+
+## Continue learning
+
+Explore related topics: [JSON in PostgreSQL: json vs jsonb](/learn/json-in-postgres/), [JSON Tree View vs Graph View: Which to Use](/learn/tree-vs-graph-view/).

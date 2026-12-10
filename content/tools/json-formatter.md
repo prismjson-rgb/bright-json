@@ -85,3 +85,7 @@ The structure becomes immediately readable. `roles` is clearly an array of two s
 **Before writing documentation** - minified JSON in docs is a reader experience problem. Format once, paste clean output into your README or Confluence page.
 
 To understand the performance trade-offs between compact and readable JSON, see [Pretty vs Minified JSON](/learn/pretty-vs-minified/).
+
+## Learn more
+
+Explore related lessons: [JSON in Go: Marshal, Unmarshal, and Struct Tags](/learn/json-in-go/), [Sorting JSON Keys Alphabetically](/learn/sort-json-keys/), [Parsing JSON in JavaScript](/learn/parse-json-javascript/), [Parsing JSON in Python](/learn/parse-json-python/).

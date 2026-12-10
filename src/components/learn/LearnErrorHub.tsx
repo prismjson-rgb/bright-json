@@ -3,22 +3,26 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { TutorialSection } from "@/lib/learn-content";
+import { ERROR_MESSAGES } from "@/lib/learn-error-messages";
 
-const ERROR_MESSAGES = [
-  { message: "Unexpected token < in JSON at position 0", cause: "You received an HTML page - a 404, 500 or login redirect.", lesson: "unexpected-token-in-json" },
-  { message: "Unexpected end of JSON input", cause: "Empty body, truncated response or an unclosed bracket.", lesson: "unexpected-end-of-json-input" },
-  { message: "Unexpected token } in JSON", cause: "A trailing comma before the closing brace.", lesson: "fixing-trailing-commas" },
-  { message: "Unexpected token ' in JSON", cause: "Single quotes - JSON requires double quotes.", lesson: "fix-single-quotes-json" },
-  { message: "Expecting property name enclosed in double quotes", cause: "Unquoted object keys, commonly reported by Python.", lesson: "fix-unquoted-keys-json" },
-  { message: "Unexpected token BOM in JSON at position 0", cause: "An invisible byte-order mark before the first brace.", lesson: "json-bom-error" },
-  { message: "Unexpected token o in JSON at position 1", cause: "An object was passed to JSON.parse instead of a JSON string.", lesson: "parse-stringify" },
-  { message: "Unexpected non-whitespace character after JSON", cause: "Two JSON documents were concatenated; JSONL may fit better.", lesson: "json-vs-jsonl" },
-  { message: "Unexpected string in JSON at position N", cause: "A comma is missing between two members.", lesson: "missing-comma-json" },
-  { message: "Bad control character in string literal", cause: "A raw newline or tab inside a string needs escaping.", lesson: "escaping-special-chars" },
-] as const;
-
-export function LearnErrorHub({ sections }: { sections: TutorialSection[] }) {
+export function LearnErrorHub({ sections }: { sections: Array<Pick<TutorialSection, "id" | "title">> }) {
   const [query, setQuery] = useState("");
-  const errors = ERROR_MESSAGES.map((entry) => ({ ...entry, section: sections.find((section) => section.id === entry.lesson) })).filter((entry) => entry.section && `${entry.message} ${entry.cause} ${entry.section.title}`.toLowerCase().includes(query.trim().toLowerCase()));
-  return <div className="learn-index-inner learn-error-hub"><p className="learn-eyebrow">New hub page · /learn/errors/</p><h1>Every JSON error message, and the one line that fixes it.</h1><p className="learn-hero-description">Search the message your parser printed to find the cause and a focused lesson. Your JSON can be diagnosed locally on the <Link href="/learn/">Learn index</Link>.</p><label className="learn-search"><span className="sr-only">Search JSON errors</span><input type="search" placeholder="e.g. unexpected end of JSON input" value={query} onChange={(event) => setQuery(event.target.value)} /></label><section className="learn-lessons" aria-label="JSON parser errors"><div className="learn-lesson-list">{errors.map((entry) => <Link href={`/learn/${entry.lesson}/`} className="learn-error-row" key={entry.message}><strong>{entry.message}</strong><span>{entry.cause}</span><b>→ {entry.section?.title}</b></Link>)}{errors.length === 0 && <p className="learn-empty">No matching message. Try a shorter phrase or use the JSON debugger in the workspace.</p>}</div></section></div>;
+  const errors = ERROR_MESSAGES.map((entry) => ({
+    ...entry,
+    title: sections.find((section) => section.id === entry.lesson)?.title,
+  })).filter((entry) => `${entry.message} ${entry.parser} ${entry.cause} ${entry.fix} ${entry.title ?? ""}`.toLowerCase().includes(query.trim().toLowerCase()));
+  return (
+    <div className="learn-index-inner learn-error-hub">
+      <h1>JSON parser errors and how to fix them</h1>
+      <p className="learn-hero-description">Search the error from your parser, identify its cause and open the lesson for a detailed fix.</p>
+      <label className="learn-search"><span className="sr-only">Search JSON errors</span><input type="search" placeholder="e.g. unexpected end of JSON input" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+      <div className="learn-article-content overflow-x-auto">
+        <table>
+          <thead><tr><th>Message</th><th>Cause</th><th>Fix</th><th>Lesson</th></tr></thead>
+          <tbody>{errors.map((entry) => <tr key={entry.lesson}><td><Link href={`/learn/${entry.lesson}/`}>{entry.message}</Link><small className="block">{entry.parser}</small></td><td>{entry.cause}</td><td>{entry.fix}</td><td><Link href={`/learn/${entry.lesson}/`}>{entry.title ?? "Read the lesson"}</Link></td></tr>)}</tbody>
+        </table>
+        {errors.length === 0 && <p>No matching message. Try a shorter phrase or open the <Link href="/tools/json-debugger/">JSON Debugger</Link>.</p>}
+      </div>
+    </div>
+  );
 }

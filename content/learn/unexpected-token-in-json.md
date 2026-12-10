@@ -2,6 +2,8 @@
 title: "Unexpected Token in JSON at Position 0"
 metaTitle: "Fix: Unexpected Token < in JSON at Position 0"
 metaDescription: "\"Unexpected token < in JSON at position 0\" almost always means you got HTML, not JSON. Learn the real cause and how to fix it fast."
+searchTitle: "Unexpected Token in JSON at Position 0: Causes and Fixes"
+searchDescription: "\"Unexpected token in JSON at position 0\" means the first character isn't JSON: HTML (<), undefined (u), a BOM, or a quote. Match the token, then fix it."
 level: practical
 order: 27
 keyTerms: [unexpected token, json parse error, position 0, html not json, json.parse]
@@ -15,11 +17,27 @@ updatedAt: "2026-06-25"
 
 ![Expected JSON but got an HTML error page: the parser meets a less-than sign at position 0 and throws Unexpected token.](/learn/unexpected-token-in-json.svg)
 
+## Message variants by parser
+
+Messages vary with the runtime version and input. For an HTML response starting with `<`, examples include:
+
+| Parser | Message |
+| --- | --- |
+| Chrome / V8, older versions | `Unexpected token < in JSON at position 0` |
+| Chrome 158 / V8 | `Unexpected token '<', "<html>Not "... is not valid JSON` |
+| Node.js 22 | `Unexpected token '<', "<html>Not "... is not valid JSON` |
+| Firefox | `JSON.parse: unexpected character at line 1 column 1 of the JSON data` |
+| Python | `JSONDecodeError: Expecting value: line 1 column 1 (char 0)` |
+
+Use the example box above to inspect the actual response in the JSON Debugger.
+
 ## What "position 0" is telling you
 
 The position number is a zero-based index into the string you handed to `JSON.parse()`. Position 0 is the **first character**. Valid JSON can only start with `{`, `[`, `"`, a digit, `-`, or the words `true`/`false`/`null`. A `<` at position 0 is not any of those - it's the opening of an HTML tag like `<!doctype html>` or `<html>`.
 
 So the parser is right: that text isn't JSON. The bug is upstream, in whatever produced the response.
+
+If the first character *looks* like a valid `{` but the parser still complains at position 0, suspect an invisible byte order mark ahead of it - see [the BOM error](/learn/json-bom-error/).
 
 ## Why you got HTML instead of JSON
 
@@ -76,3 +94,7 @@ Most often the request failed (404/500) and the server rendered an HTML error pa
 
 **What does position 0 mean in a JSON error?**
 Position is a zero-based character index into the string being parsed. Position 0 is the very first character, so the problem is at the start of the input.
+
+## Continue learning
+
+Explore related topics: [Parsing JSON in JavaScript](/learn/parse-json-javascript/).

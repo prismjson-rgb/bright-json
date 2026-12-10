@@ -8,9 +8,10 @@ keyTerms: []
 relatedTools: [json-validator, json-debugger]
 relatedLearn: [fixing-trailing-commas, fix-single-quotes-json, fix-unquoted-keys-json, unexpected-token-in-json]
 publishedAt: "2025-12-05"
+updatedAt: "2026-10-27"
 ---
 
-Most JSON errors come from developers who know JavaScript well but mix up its object literal syntax with JSON's stricter rules. The fixes are always simple - once you know what to look for.
+**Quick answer:** Nearly every JSON error is a JavaScript habit leaking in: a **trailing comma**, **single quotes**, **unquoted keys**, `//` **comments**, `undefined` or `NaN` values, a number stored as a string, or duplicate keys. The invisible one is a [byte order mark](/learn/json-bom-error/), which breaks parsing without breaking any visible rule. Each of the others violates one of the [JSON syntax rules](/learn/syntax-rules/) and has a one-line fix. Locate the offending character with the [JSON Debugger](/tools/json-debugger/).
 
 ## Mistake 1: Trailing comma
 
@@ -148,6 +149,21 @@ Deep dive: [Duplicate Keys in JSON](/learn/json-duplicate-keys/) - why this is v
 - Check the error message: "Unexpected token ," usually means trailing comma; "Unexpected token '" means single quotes
 - Decode a specific error: [Unexpected token < at position 0](/learn/unexpected-token-in-json/), [Unexpected end of JSON input](/learn/unexpected-end-of-json-input/), [missing comma](/learn/missing-comma-json/), or [what the position number means](/learn/json-parse-error-position/)
 
+## Frequently asked questions
+
+**What is the most common JSON error?**
+A trailing comma after the last item in an object or array. It is valid in JavaScript and Python source, so it slips in constantly, and every JSON parser rejects it.
+
+**Why does my JSON parse in JavaScript but fail everywhere else?**
+Because it probably is not JSON - it is a JavaScript object literal. JavaScript accepts single quotes, unquoted keys and trailing commas; JSON accepts none of them. Anything that only works after `eval` is not JSON.
+
+**How do I fix an "Unexpected token" error?**
+Go to the character position the error reports and look at the character just before it - the parser fails where it notices the problem, which is usually one token after the real mistake.
+
 ## Try it in JSON Prism
 
 The [JSON Debugger](/tools/json-debugger/) goes beyond syntax checking - it shows you exactly what went wrong and suggests fixes. For pure syntax validation with line-precise error reporting, use the [JSON Validator](/tools/json-validator/).
+
+## Continue learning
+
+Explore related topics: [How to Validate Webhook JSON Payloads](/learn/validate-webhook-payloads/).

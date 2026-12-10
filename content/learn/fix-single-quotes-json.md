@@ -2,6 +2,8 @@
 title: "Single Quotes in JSON: Why They're Invalid"
 metaTitle: "Fix Single Quotes in JSON (Use Double Quotes)"
 metaDescription: "JSON requires double quotes for every key and string. Learn why single quotes break JSON.parse(), and how to convert them to valid double-quoted JSON."
+searchTitle: "JSON Single Quotes vs Double Quotes: Why They're Invalid"
+searchDescription: "Can JSON use single quotes? No. JSON requires double quotes for keys and strings. See why single quotes fail and how to convert them to double quotes."
 level: practical
 order: 30
 keyTerms: [single quotes, double quotes, json string, json.parse, invalid json]

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ToolContent } from "@/lib/tool-content";
 
@@ -6,7 +5,7 @@ export function ToolDirectory({ tools }: { tools: ToolContent[] }) {
   return (
     <div className="learn-lesson-list">
       {tools.map((tool, index) => (
-        <Link
+        <a
           key={tool.slug}
           href={`/tools/${tool.slug}/`}
           className="home-guide-tool-row"
@@ -22,7 +21,7 @@ export function ToolDirectory({ tools }: { tools: ToolContent[] }) {
             {tool.badge || tool.category || "Tool"}
           </span>
           <ArrowRight size={14} aria-hidden />
-        </Link>
+        </a>
       ))}
     </div>
   );

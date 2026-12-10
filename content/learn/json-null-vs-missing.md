@@ -2,13 +2,15 @@
 title: "null vs Missing Key vs Empty String in JSON"
 metaTitle: "JSON null vs Missing Key vs Empty String"
 metaDescription: "An explicit null, an absent key, and an empty string are three different states in JSON. Learn what each means and why your code must tell them apart."
+searchTitle: "JSON null vs Missing Key vs Empty String: Differences"
+searchDescription: "JSON null, a missing key and an empty string are three different states. Learn what each means, how parsers treat them, and how to handle them in code."
 level: intermediate
 order: 44
 keyTerms: [json null, missing key, empty string, undefined, optional fields]
 relatedTools: [json-validator, json-tree-view]
 relatedLearn: [json-duplicate-keys, json-true-vs-string-true, six-data-types]
 publishedAt: "2026-06-25"
-updatedAt: "2026-06-25"
+updatedAt: "2026-10-27"
 ---
 
 **Quick answer:** In JSON, `"x": null`, an **absent** `x`, and `"x": ""` are **three distinct states** - "known to be empty," "not provided," and "a real blank value." Treating them as the same causes subtle bugs, especially in APIs and partial updates. Decide what each means in your schema and handle them explicitly. Check field presence and types with the [JSON Validator](/tools/json-validator/).
@@ -27,7 +29,15 @@ updatedAt: "2026-06-25"
 - **Missing** says "no information" - the field wasn't sent. In a partial update (`PATCH`), an absent field usually means "don't change this."
 - **Empty string** is an actual value: a name that is the zero-length string, which is different from "no name."
 
-## Why the distinction matters
+Side by side:
+
+| State | JSON | Means | `PATCH` convention | JavaScript check |
+|---|---|---|---|---|
+| Explicit null | `{"name": null}` | Known to have no value | Clear the stored value | `obj.name === null` |
+| Absent key | `{}` | No information provided | Leave the value unchanged | `!("name" in obj)` |
+| Empty string | `{"name": ""}` | A real zero-length value | Set it to the empty string | `obj.name === ""` |
+
+## Why does the distinction matter?
 
 **Partial updates (PATCH).** This is the classic trap. If a client omits `nickname`, you should leave it unchanged. If the client sends `"nickname": null`, they're asking you to *clear* it. Collapsing missing and null together makes one of those impossible to express.
 
@@ -35,7 +45,7 @@ updatedAt: "2026-06-25"
 
 **Validation.** A schema can require a key to be *present* yet allow its value to be `null` - those are separate rules. See [JSON Schema Basics](/learn/json-schema-basics/).
 
-## Handling them in code
+## How do you tell null from a missing key in code?
 
 In JavaScript, distinguish presence from value:
 
@@ -71,3 +81,7 @@ No. JSON has `null` but not `undefined`. `JSON.stringify` drops keys whose value
 
 **How should an API treat a missing field in a PATCH?**
 Conventionally, an absent field means "leave it unchanged," while an explicit `null` means "set it to empty/clear it." Document this so clients know how to express each intent.
+
+## Continue learning
+
+Explore related topics: [How to Validate Webhook JSON Payloads](/learn/validate-webhook-payloads/).

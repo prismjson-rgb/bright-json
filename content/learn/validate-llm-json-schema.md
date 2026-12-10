@@ -11,7 +11,7 @@ publishedAt: "2026-06-25"
 updatedAt: "2026-06-25"
 ---
 
-**Quick answer:** Parsing LLM output only proves it's *valid JSON* - not that it has the **fields and types your app expects**. Validate the parsed object against a **JSON Schema** (or a Zod/Pydantic model) so missing keys, wrong types, and stray fields are caught at the boundary instead of crashing code three layers deep. Check a sample document and schema together in the [JSON Validator](/tools/json-validator/).
+**Quick answer:** Parsing LLM output only proves it's *valid JSON* - not that it has the **fields and types your app expects**. Validate the parsed object against a **JSON Schema** (or a Zod/Pydantic model) so missing keys, wrong types, and stray fields are caught at the boundary instead of crashing code three layers deep. Check a sample document and schema together in the [JSON Schema Validator](/tools/json-schema-validator/).
 
 ## Why "it parsed" isn't enough
 
@@ -82,3 +82,7 @@ A schema's `type` keyword does exactly this - `"age": { "type": "integer" }` rej
 
 **What should I do when validation fails?**
 Log the specific errors, and optionally re-prompt the model with them so it can correct the response. Don't let unvalidated data flow into the rest of your app.
+
+## Continue learning
+
+Explore related topics: [How to Validate Webhook JSON Payloads](/learn/validate-webhook-payloads/).

@@ -2,6 +2,7 @@ import { HOME_CONTENT, TOOLS_INDEX_CONTENT, LEARN_INDEX_CONTENT } from "../src/l
 import { TOOLS } from "../src/lib/tool-content.generated";
 import { PAGES } from "../src/lib/pages-content.generated";
 import { LEARN_SECTIONS } from "../src/lib/learn-sections.generated";
+import { ERROR_MESSAGES } from "../src/lib/learn-error-messages";
 
 type Page = { title: string; contentMarkdown: string; metaDescription?: string; heroDescription?: string; summary?: string; faqs?: Array<{ question: string; answer: string }> };
 function render(page: Page): string {
@@ -15,7 +16,7 @@ export const markdownPages = new Map<string, string>([
   ["/", render(HOME_CONTENT)],
   ["/tools/", render(TOOLS_INDEX_CONTENT) + "\n" + TOOLS.map(p => `- [${p.title}](/tools/${p.slug}/)`).join("\n")],
   ["/learn/", render(LEARN_INDEX_CONTENT) + "\n" + LEARN_SECTIONS.map(p => `- [${p.title}](/learn/${p.id}/)`).join("\n")],
-  ["/learn/errors/", "# JSON Error Fixes\n\nFind a focused lesson for a JSON parser error. Diagnose pasted JSON locally and learn how to fix the cause.\n\n" + LEARN_SECTIONS.filter(p => /error|invalid|debug|trailing|comma/i.test(p.title)).map(p => `- [${p.title}](/learn/${p.id}/)`).join("\n")],
+  ["/learn/errors/", "# JSON Error Fixes\n\nFind a focused lesson for a JSON parser error. Diagnose pasted JSON locally and learn how to fix the cause.\n\n" + ERROR_MESSAGES.map(entry => `- [${entry.message}](/learn/${entry.lesson}/) (${entry.parser})\n  ${entry.cause} ${entry.fix}`).join("\n")],
   ...TOOLS.map(p => [`/tools/${p.slug}/`, render(p)] as [string, string]),
   ...PAGES.map(p => [`/${p.slug}/`, render(p)] as [string, string]),
   ...LEARN_SECTIONS.map(p => [`/learn/${p.id}/`, render(p)] as [string, string]),

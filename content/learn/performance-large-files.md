@@ -7,10 +7,10 @@ keyTerms: []
 relatedTools: [json-minimal-mode, json-token-estimator]
 relatedLearn: [minify-json, flatten-nested-json, count-json-tokens-llm]
 publishedAt: "2025-12-11"
-updatedAt: "2026-09-15"
+updatedAt: "2026-10-27"
 ---
 
-Parsing a large JSON file is straightforward until it is not. A 5MB file parses instantly. A 500MB file can freeze a browser tab, exhaust a server's memory, or trigger a timeout. Understanding how parsers work - and the alternatives when they break down - is essential for working with production data at scale.
+**Quick answer:** `JSON.parse()` loads the **entire document into memory** and builds the full object tree before it returns, typically costing **3-10x the file size** in RAM and blocking the thread throughout. Under 1MB, parse normally. At 1-10MB, stream if you only need part of the data. At 10-50MB, streaming is recommended. Over 50MB, do not load it fully - stream, paginate or pre-process. In a browser, move the parse into a **Web Worker** so the main thread stays responsive. Open big documents in [JSON Minimal Mode](/tools/json-minimal-mode/).
 
 ## Why large JSON is slow
 
@@ -114,6 +114,21 @@ Before paying the cost of parsing a huge JSON file, reduce it:
 - Remove unused fields - if you only need 3 of 50 keys, strip the rest before parsing
 - Compress responses for transfer when clients support it; measure the compressed size and CPU cost
 
+## Frequently asked questions
+
+**How large can a JSON file be?**
+The specification sets no limit; your memory does. Past roughly 50MB you should stop loading documents whole and switch to streaming, pagination or pre-processing.
+
+**How do I parse a large JSON file without running out of memory?**
+Use a streaming parser, which emits values as it reads instead of building the whole tree first. That lets you process a document far larger than available RAM, as long as you only need part of it at a time.
+
+**Why does my browser freeze when parsing JSON?**
+`JSON.parse()` is synchronous, so it blocks the main thread for its entire run and nothing renders until it finishes. Move the parse into a Web Worker and the page stays responsive.
+
 ## Try it in JSON Prism
 
 The [JSON Token Estimator](/tools/json-token-estimator/) counts tokens in your JSON payload - useful for understanding costs when sending JSON to LLM APIs with token limits. To strip unused fields and reduce file size before processing, use the [JSON Trimmer](/tools/json-trimmer/).
+
+## Continue learning
+
+Explore related topics: [JSON Tree View vs Graph View: Which to Use](/learn/tree-vs-graph-view/), [JSON vs JSONL (NDJSON): When to Use Each](/learn/json-vs-jsonl/), [JSON vs Protocol Buffers (Protobuf)](/learn/json-vs-protobuf/).

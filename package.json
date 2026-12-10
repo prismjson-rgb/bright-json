@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "npm run generate:content && next dev",
     "build": "npm run generate:content && npm run types:edge && next build",
-    "generate:content": "node scripts/generate-content.cjs && node scripts/generate-openapi.mjs",
+    "generate:content": "node scripts/generate-content.cjs && node scripts/generate-openapi.mjs && node scripts/generate-llms-txt.mjs",
     "types:edge": "wrangler types edge/worker-configuration.d.ts",
     "generate:learn": "node scripts/generate-learn-content.cjs",
     "start": "wrangler dev --port 3000",
@@ -74,7 +74,7 @@
     "lossless-json": "^4.3.1",
     "lucide-react": "^0.462.0",
     "lz-string": "^1.5.0",
-    "next": "^15.5.25",
+    "next": "^15.5.29",
     "next-themes": "^0.3.0",
     "react": "^18.3.1",
     "react-day-picker": "^8.10.1",
@@ -91,8 +91,7 @@
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^0.9.9",
-    "yaml": "^2.9.1",
-    "zod": "^3.25.76"
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
@@ -103,13 +102,13 @@
     "@vitest/coverage-v8": "^4.1.2",
     "autoprefixer": "^10.4.21",
     "eslint": "^9.32.0",
-    "eslint-config-next": "^15.5.25",
+    "eslint-config-next": "^15.5.29",
     "husky": "^9.1.7",
     "postcss": "^8.5.28",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3",
     "vitest": "^4.1.2",
-    "wrangler": "^4.131.2"
+    "wrangler": "^4.172.1"
   },
   "engines": {
     "node": ">=22.0.0 <23"
@@ -119,7 +118,7 @@
       "postcss": "$postcss"
     },
     "monaco-editor": {
-      "dompurify": "^3.4.15"
+      "dompurify": "^3.5.1"
     }
   }
 }

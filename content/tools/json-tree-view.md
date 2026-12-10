@@ -85,3 +85,7 @@ In tree view you'd see `customer` as a collapsed node (3 fields inside) and `ite
 **Validating array contents** - when an array should contain objects with specific keys, tree view lets you quickly spot items that are missing fields or have unexpected types.
 
 For background on how objects and arrays work in JSON, see [Objects and Arrays in Depth](/learn/objects-arrays-depth/).
+
+## Learn more
+
+Explore related lessons: [JSON Tree View vs Graph View: Which to Use](/learn/tree-vs-graph-view/), [JSONPath - Query JSON Like SQL](/learn/jsonpath/), [JSON in PostgreSQL: json vs jsonb](/learn/json-in-postgres/).

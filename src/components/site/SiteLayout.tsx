@@ -1,4 +1,4 @@
-import Link from "next/link";
+/* eslint-disable @next/next/no-html-link-for-pages -- Footer links need only document navigation. */
 import Image from "next/image";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { LearnHeader } from "@/components/learn/LearnHeader";
@@ -30,13 +30,13 @@ export function SiteLayout({ children, activeNav, learnDesign = false, contentDe
       <main id="main-content">{children}</main>
 
       {/* ── Full footer ───────────────────────────────────────────────── */}
-      <footer className="border-t border-white/[0.07]" aria-label="Site footer">
+      <footer className="site-footer border-t border-white/[0.07]" aria-label="Site footer">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-16">
           {/* Top grid: brand + nav columns */}
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {/* Brand */}
             <div className="lg:col-span-1">
-              <Link
+              <a
                 href="/"
                 className="flex items-center gap-2.5 hover:opacity-90 transition-opacity"
                 aria-label="JSON Prism home"
@@ -49,16 +49,16 @@ export function SiteLayout({ children, activeNav, learnDesign = false, contentDe
                   className="shrink-0"
                 />
                 <span className="font-bold text-base text-white tracking-tight">JSON Prism</span>
-              </Link>
+              </a>
               <p className="mt-3 text-sm text-slate-500 leading-6 max-w-[200px]">
                 Free JSON workspace that runs entirely in your browser. No sign-up, no uploads.
               </p>
-              <Link
-                href="/"
+              <a
+                href="/app/"
                 className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-cyan-300 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-200 transition-colors"
               >
                 Open App →
-              </Link>
+              </a>
             </div>
 
             {/* Tools column 1 */}
@@ -69,12 +69,12 @@ export function SiteLayout({ children, activeNav, learnDesign = false, contentDe
               <ul className="space-y-2.5">
                 {tools.slice(0, Math.ceil(tools.length / 2)).map((tool) => (
                   <li key={tool.slug}>
-                    <Link
+                    <a
                       href={`/tools/${tool.slug}/`}
                       className="text-sm text-slate-400 hover:text-cyan-300 transition-colors"
                     >
                       {tool.title}
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -88,12 +88,12 @@ export function SiteLayout({ children, activeNav, learnDesign = false, contentDe
               <ul className="space-y-2.5">
                 {tools.slice(Math.ceil(tools.length / 2)).map((tool) => (
                   <li key={tool.slug}>
-                    <Link
+                    <a
                       href={`/tools/${tool.slug}/`}
                       className="text-sm text-slate-400 hover:text-cyan-300 transition-colors"
                     >
                       {tool.title}
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -103,27 +103,19 @@ export function SiteLayout({ children, activeNav, learnDesign = false, contentDe
             <div className="space-y-8">
               <div>
                 <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-                  Learn JSON
+                  <a href="/learn/" className="hover:text-cyan-300">Learn JSON</a>
                 </p>
                 <ul className="space-y-2.5">
                   {learnSections.map((s) => (
                     <li key={s.id}>
-                      <Link
+                      <a
                         href={`/learn/${s.id}/`}
                         className="text-sm text-slate-400 hover:text-cyan-300 transition-colors"
                       >
                         {s.title}
-                      </Link>
+                      </a>
                     </li>
                   ))}
-                  <li>
-                    <Link
-                      href="/learn/"
-                      className="text-sm text-cyan-400 hover:text-cyan-300 transition-colors font-medium"
-                    >
-                      All tutorials →
-                    </Link>
-                  </li>
                 </ul>
               </div>
 
@@ -133,19 +125,19 @@ export function SiteLayout({ children, activeNav, learnDesign = false, contentDe
                 </p>
                 <ul className="space-y-2.5">
                   <li>
-                    <Link href="/about/" className="text-sm text-slate-400 hover:text-cyan-300 transition-colors">
+                    <a href="/about/" className="text-sm text-slate-400 hover:text-cyan-300 transition-colors">
                       About
-                    </Link>
+                    </a>
                   </li>
                   <li>
-                    <Link href="/privacy/" className="text-sm text-slate-400 hover:text-cyan-300 transition-colors">
+                    <a href="/privacy/" className="text-sm text-slate-400 hover:text-cyan-300 transition-colors">
                       Privacy Policy
-                    </Link>
+                    </a>
                   </li>
                   <li>
-                    <Link href="/terms/" className="text-sm text-slate-400 hover:text-cyan-300 transition-colors">
+                    <a href="/terms/" className="text-sm text-slate-400 hover:text-cyan-300 transition-colors">
                       Terms of Service
-                    </Link>
+                    </a>
                   </li>
                 </ul>
               </div>

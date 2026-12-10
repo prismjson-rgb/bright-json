@@ -9,7 +9,7 @@ badge: Transform
 order: 7.3
 keywords: [json to xml, convert json to xml, json to xml converter]
 relatedTools: [json-converter, json-formatter, json-to-csv]
-relatedLearn: [json-vs-xml-csv]
+relatedLearn: [json-vs-xml-csv, json-alternatives]
 highlights:
   - Arrays become repeated elements with the same tag name
   - Invalid characters in keys are sanitized into valid XML tag names

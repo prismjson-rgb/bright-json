@@ -1,7 +1,7 @@
 ---
 title: JSON to String Converter
-metaTitle: JSON to String Converter | Escape JSON as a String Literal
-metaDescription: Convert JSON into an escaped string literal in your browser. Paste JSON, get a quoted, backslash-escaped string ready to embed in code, logs, or config values.
+metaTitle: "JSON to String Converter – Free Online, Instant"
+metaDescription: "Convert JSON to a string online, free. Paste JSON to get an escaped string literal for code or config. Runs in your browser, nothing uploaded."
 summary: Turn JSON into a safely escaped string you can drop straight into code.
 category: Convert
 appHref: /app/?tool=json-to-string
@@ -35,7 +35,6 @@ The JSON to String Converter turns a JSON value into an escaped string literal -
 1. Paste or type your source JSON into the input panel.
 2. Open the Convert panel and select the **String** tab.
 3. Copy the escaped string output, or download it as a `.txt` file.
-4. To go the other direction, use the [String to JSON](/tools/string-to-json/) tool to unescape it back into readable JSON.
 
 ## What it fixes
 
@@ -63,6 +62,10 @@ converts to this escaped string:
 
 That string can now be pasted as-is into a single string field, an environment variable value, or a string literal in source code.
 
+## Escape vs unescape
+
+Escaping wraps a JSON document in an outer string and adds backslashes where needed so the document fits inside a text value. Unescaping reads that outer string and parses the JSON document inside it. To recover the object in this example, paste the escaped output into [Reverse: String to JSON Converter](/tools/string-to-json/).
+
 ## When to use it
 
 - **Environment variables and config values.** Some deployment platforms only accept flat string values - escape a JSON payload once to store it in a single `.env` entry.
@@ -72,7 +75,6 @@ That string can now be pasted as-is into a single string field, an environment v
 
 ## Related tools and articles
 
-- [String to JSON](/tools/string-to-json/) - reverse the process and recover readable JSON from an escaped string
 - [JSON Converter](/tools/json-converter/) - convert JSON into YAML, XML, TOON, or CSV
 - [JSON Formatter](/tools/json-formatter/) - pretty-print and validate before converting so the escaped output is correct
 - [Escaping and Special Characters](/learn/escaping-special-chars/) - how JSON escaping works for quotes, backslashes, and control characters

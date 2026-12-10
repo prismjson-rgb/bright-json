@@ -2,6 +2,8 @@
 title: "Trailing Commas in JSON: Why They Break Parsing"
 metaTitle: "Fix Trailing Commas in JSON (Why They Break)"
 metaDescription: "A trailing comma is the most common JSON syntax error. Learn why JSON forbids it, how to spot it, and how to remove trailing commas automatically."
+searchTitle: "JSON Trailing Comma: Why It Breaks and How to Fix It"
+searchDescription: "Does JSON allow a trailing comma? No. See why a trailing comma breaks JSON parsers, how to spot it, and how to remove it automatically."
 level: practical
 order: 23
 keyTerms: [trailing comma, json error, remove trailing comma, json syntax, fix json]

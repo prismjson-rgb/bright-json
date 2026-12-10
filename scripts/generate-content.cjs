@@ -6,6 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 const matter = require("gray-matter");
+const { loadContentDates } = require("./content-dates.cjs");
 
 const ROOT = process.cwd();
 
@@ -18,6 +19,15 @@ const SITE_OUT = path.join(ROOT, "src", "lib", "site-content.generated.ts");
 const TOOLS_DIR = path.join(ROOT, "content", "tools");
 const TOOLS_OUT = path.join(ROOT, "src", "lib", "tool-content.generated.ts");
 
+const ERROR_HUB_SOURCES = [
+  "app/learn/errors/page.tsx",
+  "src/components/learn/LearnErrorHub.tsx",
+  "src/lib/learn-error-messages.ts",
+];
+const modifiedAt = loadContentDates([
+  "content", "app/page.tsx", "app/tools/page.tsx", "app/learn/page.tsx", ...ERROR_HUB_SOURCES,
+]);
+
 const LEVELS = [
   { id: "beginner", label: "Basics for Beginners", description: "Never used JSON? Start here." },
   { id: "comfortable", label: "Getting Comfortable", description: "Understand structure and patterns." },
@@ -28,6 +38,54 @@ const LEVELS = [
 ];
 
 const RESERVED_SLUGS = ["learn", "bundle", "api", "_next", "tools", "app"];
+
+/** Markdown inline syntax to plain text, for schema fields that must not carry markup. */
+function toPlainText(markdown) {
+  return markdown
+    // Code spans of any backtick-run length, then any unbalanced leftovers
+    // (prose about fences writes ```json with no closing run).
+    .replace(/(`+)\s*([\s\S]*?)\s*\1/g, "$2")
+    .replace(/`/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Extracts the "Frequently asked questions" section into structured pairs so the
+ * article can emit FAQPage JSON-LD. Questions are bold lines, answers are the
+ * paragraph beneath. The section ends at the next H2 - it is not always last.
+ * Schema must mirror visible content, so this reads the prose rather than
+ * duplicating it in frontmatter.
+ */
+function parseFaqs(markdown) {
+  const heading = markdown.match(/^## Frequently asked questions\s*$/im);
+  if (!heading) return [];
+
+  const body = markdown.slice(heading.index + heading[0].length);
+  const end = body.search(/^## /m);
+  const lines = (end === -1 ? body : body.slice(0, end)).split("\n");
+
+  const faqs = [];
+  let current = null;
+  for (const line of lines) {
+    const question = line.match(/^\*\*(.+?)\*\*\s*$/);
+    if (question) {
+      if (current) faqs.push(current);
+      current = { question: toPlainText(question[1]), answer: "" };
+      continue;
+    }
+    if (!current || !line.trim()) continue;
+    current.answer += (current.answer ? " " : "") + line.trim();
+  }
+  if (current) faqs.push(current);
+
+  return faqs
+    .map((faq) => ({ question: faq.question, answer: toPlainText(faq.answer) }))
+    .filter((faq) => faq.question && faq.answer);
+}
 
 function generateLearn() {
   if (!fs.existsSync(LEARN_DIR)) {
@@ -69,14 +127,17 @@ export const LEARN_SECTIONS: Array<{
       title: data.title ?? id.replace(/-/g, " "),
       metaTitle: data.metaTitle,
       metaDescription: data.metaDescription,
+      searchTitle: data.searchTitle,
+      searchDescription: data.searchDescription,
       contentMarkdown: rawContent,
       excerpt: excerpt.trim() || undefined,
       keyTerms: Array.isArray(data.keyTerms) ? data.keyTerms.filter((t) => t != null) : [],
       tryExample: data.tryExample,
       publishedAt: data.publishedAt ?? null,
-      updatedAt: data.updatedAt ?? null,
+      updatedAt: modifiedAt([`content/learn/${file}`], data.updatedAt, data.publishedAt) ?? null,
       relatedTools: Array.isArray(data.relatedTools) ? data.relatedTools.filter((t) => t != null) : [],
       relatedLearn: Array.isArray(data.relatedLearn) ? data.relatedLearn.filter((t) => t != null) : [],
+      faqs: parseFaqs(rawContent),
       _order: typeof data.order === "number" ? data.order : 999,
     });
   }
@@ -108,6 +169,8 @@ export interface LearnSection {
   title: string;
   metaTitle?: string;
   metaDescription?: string;
+  searchTitle?: string;
+  searchDescription?: string;
   contentMarkdown: string;
   excerpt?: string;
   keyTerms: string[];
@@ -116,6 +179,7 @@ export interface LearnSection {
   updatedAt?: string | null;
   relatedTools: string[];
   relatedLearn: string[];
+  faqs: Array<{ question: string; answer: string }>;
 }
 
 export const LEARN_SECTIONS: LearnSection[] = ${JSON.stringify(out, null, 2)};
@@ -135,6 +199,7 @@ export interface PageContent {
   title: string;
   metaTitle?: string;
   metaDescription?: string;
+  updatedAt?: string;
   contentMarkdown: string;
 }
 export const PAGES: PageContent[] = [];
@@ -158,6 +223,7 @@ export const PAGE_SLUGS: string[] = [];
       title: data.title ?? slug.replace(/-/g, " "),
       metaTitle: data.metaTitle,
       metaDescription: data.metaDescription,
+      updatedAt: modifiedAt([`content/pages/${file}`], data.updatedAt),
       contentMarkdown: content.trim(),
     });
   }
@@ -168,6 +234,7 @@ export interface PageContent {
   title: string;
   metaTitle?: string;
   metaDescription?: string;
+  updatedAt?: string;
   contentMarkdown: string;
 }
 export const PAGES: PageContent[] = ${JSON.stringify(pages, null, 2)};
@@ -202,6 +269,7 @@ function generateSite() {
     title: homeParsed.data.title ?? "JSON Prism",
     metaTitle: homeParsed.data.metaTitle,
     metaDescription: homeParsed.data.metaDescription,
+    updatedAt: modifiedAt(["content/site/home.md", "app/page.tsx"], homeParsed.data.updatedAt),
     heroEyebrow: homeParsed.data.heroEyebrow,
     heroTitle: homeParsed.data.heroTitle,
     heroDescription: homeParsed.data.heroDescription,
@@ -216,10 +284,11 @@ function generateSite() {
     contentMarkdown: homeParsed.content,
   } : emptyHome;
 
-  const parseIndexPage = (parsed, defaults) => {
+  const parseIndexPage = (parsed, defaults, sourceFiles) => {
     if (!parsed) return defaults;
     return {
       title: parsed.data.title ?? defaults.title,
+      updatedAt: modifiedAt(sourceFiles, parsed.data.updatedAt),
       heroEyebrow: parsed.data.heroEyebrow,
       heroTitle: parsed.data.heroTitle,
       heroDescription: parsed.data.heroDescription,
@@ -230,8 +299,8 @@ function generateSite() {
     };
   };
 
-  const toolsIndex = parseIndexPage(toolsParsed, { title: "JSON Tools", tags: [] });
-  const learnIndex = parseIndexPage(learnParsed, { title: "JSON Tutorial", tags: [] });
+  const toolsIndex = parseIndexPage(toolsParsed, { title: "JSON Tools", tags: [] }, ["content/site/tools-index.md", "app/tools/page.tsx"]);
+  const learnIndex = parseIndexPage(learnParsed, { title: "JSON Tutorial", tags: [] }, ["content/site/learn-index.md", "app/learn/page.tsx"]);
 
   const ts = `// Auto-generated by scripts/generate-content.cjs - do not edit
 export interface SiteFaq {
@@ -243,6 +312,7 @@ export interface HomeContent {
   title: string;
   metaTitle?: string;
   metaDescription?: string;
+  updatedAt?: string;
   heroEyebrow?: string;
   heroTitle?: string;
   heroDescription?: string;
@@ -257,6 +327,7 @@ export interface HomeContent {
 
 export interface IndexPageContent {
   title: string;
+  updatedAt?: string;
   heroEyebrow?: string;
   heroTitle?: string;
   heroDescription?: string;
@@ -271,6 +342,8 @@ export const HOME_CONTENT: HomeContent = ${JSON.stringify(home, null, 2)};
 export const TOOLS_INDEX_CONTENT: IndexPageContent = ${JSON.stringify(toolsIndex, null, 2)};
 
 export const LEARN_INDEX_CONTENT: IndexPageContent = ${JSON.stringify(learnIndex, null, 2)};
+
+export const ERROR_HUB_UPDATED_AT: string | undefined = ${JSON.stringify(modifiedAt(ERROR_HUB_SOURCES))};
 `;
 
   fs.writeFileSync(SITE_OUT, ts);
@@ -287,6 +360,7 @@ export interface ToolContent {
   title: string;
   metaTitle?: string;
   metaDescription?: string;
+  updatedAt?: string;
   summary?: string;
   category?: string;
   appHref?: string;
@@ -318,6 +392,7 @@ export const TOOL_SLUGS: string[] = [];
       title: data.title ?? slug.replace(/-/g, " "),
       metaTitle: data.metaTitle,
       metaDescription: data.metaDescription,
+      updatedAt: modifiedAt([`content/tools/${file}`], data.updatedAt),
       summary: data.summary,
       category: data.category,
       appHref: data.appHref,
@@ -361,6 +436,7 @@ export interface ToolContent {
   title: string;
   metaTitle?: string;
   metaDescription?: string;
+  updatedAt?: string;
   summary?: string;
   category?: string;
   appHref?: string;

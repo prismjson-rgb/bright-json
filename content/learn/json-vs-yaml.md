@@ -85,4 +85,8 @@ Yes for data representation - YAML is a superset, so any JSON is valid YAML. The
 JSON. It's the universal standard for APIs, parses natively in browsers, and avoids YAML's whitespace and type-coercion pitfalls in machine-generated data.
 
 **Can I convert JSON to YAML online?**
-Yes. The [JSON Converter](/tools/json-converter/) turns valid JSON into YAML (and XML or CSV) in the browser, with nothing uploaded.
+Yes. [JSON to YAML](/tools/json-to-yaml/) does exactly that in the browser, with nothing uploaded; the general [JSON Converter](/tools/json-converter/) also handles XML and CSV.
+
+## Continue learning
+
+Explore related topics: [JSON vs Protocol Buffers (Protobuf)](/learn/json-vs-protobuf/), [JSON vs TOML for Configuration](/learn/json-vs-toml/).

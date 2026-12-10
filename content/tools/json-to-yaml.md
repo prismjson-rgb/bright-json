@@ -8,8 +8,8 @@ appHref: /app/?tool=json-to-yaml
 badge: Transform
 order: 7.2
 keywords: [json to yaml, convert json to yaml, json to yaml converter, json to yml]
-relatedTools: [json-converter, json-formatter, json-to-csv]
-relatedLearn: [json-vs-yaml]
+relatedTools: [yaml-to-json, json-converter, json-formatter, json-to-csv]
+relatedLearn: [json-vs-yaml, json-alternatives]
 highlights:
   - Preserves full nesting - no flattening needed
   - Consistent 2-space indentation, no line wrapping

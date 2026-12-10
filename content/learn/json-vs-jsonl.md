@@ -74,3 +74,7 @@ Use JSONL for large datasets, logs, and event streams that are processed or appe
 
 **How do I convert a JSON array to JSONL?**
 Write each array element on its own line with no trailing commas. The [JSON Converter](/tools/json-converter/) automates this, and reverses it by wrapping the lines back into an array.
+
+## Continue learning
+
+Explore related topics: [JSON vs Protocol Buffers (Protobuf)](/learn/json-vs-protobuf/), [JSON vs TOML for Configuration](/learn/json-vs-toml/).

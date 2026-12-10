@@ -1,7 +1,7 @@
 import { getAllTools } from "@/lib/tool-content";
 import { ToolIndexPage } from "@/components/site/ToolIndexPage";
 import { JsonLdScripts } from "@/components/JsonLdScripts";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata, itemListJsonLd, siteUrl } from "@/lib/seo";
 
 const TITLE = "JSON Tools - Formatter, Validator, Diff & More | JSON Prism";
 const DESCRIPTION =
@@ -18,10 +18,14 @@ const breadcrumbLd = breadcrumbJsonLd([
   { name: "Tools", path: "/tools/" },
 ]);
 
+const itemListLd = itemListJsonLd(
+  getAllTools().map((tool) => ({ name: tool.title, url: siteUrl(`/tools/${tool.slug}/`) }))
+);
+
 export default function ToolsPage() {
   return (
     <>
-      <JsonLdScripts data={[breadcrumbLd]} />
+      <JsonLdScripts data={[itemListLd, breadcrumbLd]} />
       <ToolIndexPage />
     </>
   );

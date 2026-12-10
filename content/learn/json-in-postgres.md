@@ -83,3 +83,7 @@ Create a GIN index (`USING GIN (data)`) for containment and key queries, or `jso
 
 **Is jsonb a replacement for normal columns?**
 No. Use it for variable or semi-structured data. Fields you regularly filter, join, or constrain on should be real typed columns; a hybrid of both is common.
+
+## Continue learning
+
+Explore related topics: [JSON in Go: Marshal, Unmarshal, and Struct Tags](/learn/json-in-go/), [Parsing JSON in JavaScript](/learn/parse-json-javascript/), [Parsing JSON in Bash with jq](/learn/parse-json-in-bash/), [Parsing JSON in Python](/learn/parse-json-python/), [JSONPath - Query JSON Like SQL](/learn/jsonpath/), [Dates in JSON: The Right Way](/learn/json-dates/).

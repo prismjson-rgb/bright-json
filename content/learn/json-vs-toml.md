@@ -2,6 +2,8 @@
 title: "JSON vs TOML for Configuration"
 metaTitle: "JSON vs TOML: Which Config Format to Use"
 metaDescription: "TOML is built for human-edited config; JSON is built for data interchange. Compare comments, readability, and tooling to pick the right one."
+searchTitle: "TOML vs JSON: Key Differences and When to Use Each"
+searchDescription: "TOML vs JSON compared: comments, readability, data types and tooling. See side-by-side examples and pick the right format for your config."
 level: intermediate
 order: 41
 keyTerms: [toml, json config, configuration, comments, ini]
@@ -77,3 +79,7 @@ Yes - TOML has first-class date and date-time types. JSON has no date type, so d
 
 **Can I convert TOML to JSON?**
 Yes. TOML maps to the same basic structures as JSON (tables → objects, arrays → arrays), so libraries convert between them readily - useful for authoring in TOML but serving JSON.
+
+## Continue learning
+
+Explore related topics: [JSON vs JSONL (NDJSON): When to Use Each](/learn/json-vs-jsonl/), [JSON vs Protocol Buffers (Protobuf)](/learn/json-vs-protobuf/).

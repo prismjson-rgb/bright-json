@@ -6,11 +6,12 @@ import { getTutorialSections } from "@/lib/learn-content";
 interface RelatedLinksProps {
   relatedTools: string[];
   relatedLearn: string[];
+  learnLabel?: string;
   /** "dark" for the tool landing page's dark-glass aside, "light" for the app-shell learn article theme. */
   variant?: "dark" | "light";
 }
 
-export function RelatedLinks({ relatedTools, relatedLearn, variant = "light" }: RelatedLinksProps) {
+export function RelatedLinks({ relatedTools, relatedLearn, learnLabel = "Related lessons", variant = "light" }: RelatedLinksProps) {
   if (relatedTools.length === 0 && relatedLearn.length === 0) return null;
 
   const tools = getAllTools();
@@ -45,6 +46,7 @@ export function RelatedLinks({ relatedTools, relatedLearn, variant = "light" }: 
               <li key={tool.slug}>
                 <Link
                   href={`/tools/${tool.slug}/`}
+                  prefetch={false}
                   className={
                     dark
                       ? "group flex items-center justify-between gap-2 text-sm text-[var(--learn-muted)] hover:text-[var(--learn-accent)]"
@@ -70,13 +72,14 @@ export function RelatedLinks({ relatedTools, relatedLearn, variant = "light" }: 
         >
           <div className={`mb-3 flex items-center gap-2 ${dark ? "text-[var(--learn-subtle)]" : "text-muted-foreground"}`}>
             <BookOpen className="h-4 w-4" />
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em]">Related lessons</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em]">{learnLabel}</p>
           </div>
           <ul className="space-y-2">
             {learnLinks.map((section) => (
               <li key={section.id}>
                 <Link
                   href={`/learn/${section.id}/`}
+                  prefetch={false}
                   className={
                     dark
                       ? "group flex items-center justify-between gap-2 text-sm text-[var(--learn-muted)] hover:text-[var(--learn-accent)]"

@@ -33,6 +33,15 @@ for (const path of ["/auth.md", "/api.md"]) {
   assert.match(await response.text(), /^# /);
 }
 assert.equal((await (await get("/openapi.json")).json()).openapi, "3.1.0");
-assert.match(await (await get("/robots.txt")).text(), /Content-Signal: ai-train=no, search=yes, ai-input=no/);
+assert.match(await (await get("/robots.txt")).text(), /Content-Signal: ai-train=no, search=yes, ai-input=yes/);
+const llms = await get("/llms.txt");
+assert.equal(llms.status, 200);
+const llmsBody = await llms.text();
+assert.match(llmsBody, /^# JSON Prism/);
+for (const section of ["## Tools", "## Learn", "## API"]) assert.ok(llmsBody.includes(section), `llms.txt missing ${section}`);
+for (const path of ["/tools/json-formatter/", "/learn/what-is-json/"]) assert.ok(llmsBody.includes(path), `llms.txt missing ${path}`);
+const slash = await get("/tools/json-formatter", { redirect: "manual" });
+assert.equal(slash.status, 308);
+assert.equal(new URL(slash.headers.get("location"), base).pathname, "/tools/json-formatter/");
 assert.equal((await get("/nonexistent-agent-discovery-check/", { headers: { Accept: "text/markdown" } })).status, 404);
 console.log(`Agent discovery HTTP checks passed for ${base}`);

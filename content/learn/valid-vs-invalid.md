@@ -7,9 +7,10 @@ keyTerms: []
 relatedTools: [json-validator, json-debugger]
 relatedLearn: [common-mistakes, syntax-rules, unexpected-token-in-json]
 publishedAt: "2025-12-03"
+updatedAt: "2026-10-27"
 ---
 
-Valid JSON follows a strict specification (RFC 8259). Even one character out of place causes the entire document to fail parsing. Understanding the difference between valid and invalid JSON - and why - saves hours of debugging.
+**Quick answer:** JSON is valid when it satisfies [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) exactly: one root value, double-quoted string keys, no trailing commas, no comments, lowercase `true`/`false`/`null`, and no JavaScript-only values such as `undefined`, `NaN` or `Infinity`. A single character out of place fails the **whole document** - there is no partial parse. Valid is not the same as correct, though: a document can parse cleanly and still be wrong for your schema. Find the exact failure position with the [JSON Debugger](/tools/json-debugger/).
 
 ## What makes JSON valid?
 
@@ -94,6 +95,24 @@ JSON can be syntactically valid but semantically wrong. For example, this is val
 
 It parses without error, but the values may break your application. That is where JSON Schema validation comes in - see [JSON Schema Basics](/learn/json-schema-basics/).
 
+## Frequently asked questions
+
+**How do I know whether my JSON is valid?**
+Parse it - any parser is the authority, since validity is defined by the grammar rather than by taste. The usual culprits are a trailing comma, single quotes, unquoted keys, comments, and JavaScript-only values such as `undefined` or `NaN`.
+
+**Is an empty file valid JSON?**
+No. A JSON document must contain exactly one value, so empty input is a parse error. `{}`, `[]`, `null`, `0` and `""` are all valid documents.
+
+**Can JSON have comments?**
+No. JSON has no comment syntax at all - neither `//` nor `/* */`. Use JSON5 or JSONC if your file is hand-edited, or carry the note in an ordinary key such as `"_comment"`.
+
+**Why does my JSON fail when it looks correct?**
+Usually an invisible character: a [byte order mark](/learn/json-bom-error/) at the start of the file, a curly quote pasted in from a word processor, or a raw newline inside a string.
+
 ## Try it in JSON Prism
 
 Paste suspect JSON into the [JSON Validator](/tools/json-validator/) for an instant validity check with precise error locations. For deeper debugging - including identifying where data violates expected shapes - try the [JSON Debugger](/tools/json-debugger/).
+
+## Continue learning
+
+Explore related topics: [How to Validate Webhook JSON Payloads](/learn/validate-webhook-payloads/), [The BOM Error: Unexpected Token at Position 0](/learn/json-bom-error/), [Duplicate Keys in JSON: What Happens](/learn/json-duplicate-keys/).

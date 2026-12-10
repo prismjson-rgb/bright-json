@@ -82,7 +82,13 @@ The JSON Debugger flags the trailing comma in `roles` and the unquoted `active` 
 
 ## Related tools and articles
 
+Browse the [JSON error message guide](/learn/errors/) to match parser messages to causes and fixes.
+
 - [JSON Validator](/tools/json-validator/) - use after debugging to confirm the fixed payload fully passes strict validation
 - [JSON Formatter](/tools/json-formatter/) - reformat once the payload is valid so it is readable before you pass it downstream
 - [Common JSON Mistakes](/learn/common-mistakes/) - reference for the errors developers make most often and how to avoid them
 - [Valid vs Invalid JSON](/learn/valid-vs-invalid/) - understand the exact rules that separate valid JSON from everything else
+
+## Learn more
+
+Explore related lessons: [The BOM Error: Unexpected Token at Position 0](/learn/json-bom-error/), [Duplicate Keys in JSON: What Happens](/learn/json-duplicate-keys/), [Parsing JSON in Bash with jq](/learn/parse-json-in-bash/).

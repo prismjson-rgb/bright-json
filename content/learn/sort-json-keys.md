@@ -74,3 +74,7 @@ It should not. Array order is meaningful data. Sort only object keys; recurse in
 
 **How do I sort keys in Python or JavaScript?**
 In Python, `json.dumps(data, sort_keys=True)`. In JavaScript, sort `Object.keys()` recursively and rebuild the object, or use a tool like the [JSON Formatter](/tools/json-formatter/).
+
+## Continue learning
+
+Explore related topics: [Merging JSON Objects: Shallow vs Deep](/learn/merge-json-objects/).
