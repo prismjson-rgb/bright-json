@@ -5,16 +5,14 @@ import "./home-guide.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  display: "optional",
+  display: "swap",
   variable: "--font-inter",
-  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  display: "optional",
+  display: "swap",
   variable: "--font-jetbrains",
-  preload: false,
   weight: ["400", "600"],
 });
 

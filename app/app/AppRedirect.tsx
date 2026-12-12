@@ -9,7 +9,7 @@ export function AppRedirect() {
 
   useEffect(() => {
     const qs = searchParams.toString();
-    router.replace(`${qs ? `/?${qs}` : "/"}${window.location.hash || "#workspace"}`);
+    router.replace(`${qs ? `/?${qs}` : "/"}${window.location.hash}`);
   }, [router, searchParams]);
 
   return null;
