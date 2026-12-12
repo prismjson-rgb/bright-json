@@ -52,6 +52,18 @@ export default function JsonEditor({ value, onChange, error, dark, editorSetting
 
   const [requested, setRequested] = useState(false);
   const [mounted, setMounted] = useState(false);
+  // Load Monaco once the browser is idle so the full editor appears without
+  // waiting for the user to click into the plain textarea first.
+  useEffect(() => {
+    if (requested) return;
+    const trigger = () => setRequested(true);
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(trigger, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(trigger, 1200);
+    return () => window.clearTimeout(id);
+  }, [requested]);
   useEffect(() => {
     const selection = takeInitialSelection?.();
     if (!selection || !textareaRef.current) return;
